@@ -238,15 +238,7 @@
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Sims-Flanagan: planet to plane low-thrust transfer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl_alpha.html">Sims-Flanagan: planet to plane low-thrust transfer (with Alpha encoding)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_point2point.html">Zero-Order Hold I</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_pl2pl.html">Zero-Order Hold II</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_mga.html">Multiple Gravity Assist (MGA)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_mga_1dsm.html">Multiple Gravity Assist with one DSM (MGA-1DSM)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_pl2pl_N_impulses.html">Multiple impulses: planet to planet transfer</a></li>
@@ -546,9 +538,7 @@
 This naturally follows the previous notebook on the <a class="reference internal" href="udp_sf_point2point.html"><span class="std std-doc">point to point</span></a> version of the same problem.</p>
 <p>The decision vector for this problem, compatible with pygmo <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../bibliography.html#id9" title="Francesco Biscani and Dario Izzo. A parallel global multiobjective framework for optimization: pagmo. Journal of Open Source Software, 5(53):2338, 2020.">BI20</a>]</span> UDPs (User Defined Problems), is:</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf x = [t_0, m_f, V_{sx}^\infty, V^\infty_{sy}, V^\infty_{sz}, V^\infty_{fx}, V^\infty_{fy}, V^\infty_{fz}, u_{x0}, u_{y0}, u_{z0}, u_{x1}, u_{y1}, u_{z1}, ..., T_{tof}]
-\]</div>
+\[\mathbf x = [t_0, m_f, V_{sx}^\infty, V^\infty_{sy}, V^\infty_{sz}, V^\infty_{fx}, V^\infty_{fy}, V^\infty_{fz}, u_{x0}, u_{y0}, u_{z0}, u_{x1}, u_{y1}, u_{z1}, ..., T_{tof}]\]</div>
 <p>containing the starting epoch <span class="math notranslate nohighlight">\(t_0\)</span> as a MJD2000, the final mass <span class="math notranslate nohighlight">\(m_f\)</span> as well as the starting and final <span class="math notranslate nohighlight">\(V^{\infty}\)</span>, throttles and the time-of-flight <span class="math notranslate nohighlight">\(T_{tof}\)</span>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

@@ -238,15 +238,7 @@
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl.html">Sims-Flanagan: planet to plane low-thrust transfer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl_alpha.html">Sims-Flanagan: planet to plane low-thrust transfer (with Alpha encoding)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_point2point.html">Zero-Order Hold I</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_pl2pl.html">Zero-Order Hold II</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_mga.html">Multiple Gravity Assist (MGA)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_mga_1dsm.html">Multiple Gravity Assist with one DSM (MGA-1DSM)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_pl2pl_N_impulses.html">Multiple impulses: planet to planet transfer</a></li>
@@ -563,14 +555,11 @@
 <p>We minimize transfer time between two fixed orbital states under central gravity and bounded low thrust. The final time and final mass are free. We consider <strong>normal extremals only</strong>, normalize the objective multiplier to one, and use the minimum-Hamiltonian convention. Abnormal extremals are not represented here.</p>
 <p>Let <span class="math notranslate nohighlight">\(\mathbf x=(p,f,g,h,k,L)\)</span> be the prograde modified equinoctial elements (<a class="reference internal" href="../elements.html"><span class="std std-doc">definitions</span></a>), <span class="math notranslate nohighlight">\(m\)</span> the mass, <span class="math notranslate nohighlight">\(u\in[0,1]\)</span> the throttle, and <span class="math notranslate nohighlight">\(\mathbf i\)</span> the unit thrust direction in the radial-transverse-normal frame. With <span class="math notranslate nohighlight">\(c_1=T_{\max}\)</span> and <span class="math notranslate nohighlight">\(c_2=I_{sp}g_0\)</span>, the equations are</p>
 <div class="math notranslate nohighlight">
-\[
-\dot{\mathbf x}=\frac{c_1u}{m}\mathbf B(\mathbf x)\mathbf i+\mathbf D(\mathbf x),\qquad
-\dot m=-\frac{c_1}{c_2}u.
-\]</div>
+\[\dot{\mathbf x}=\frac{c_1u}{m}\mathbf B(\mathbf x)\mathbf i+\mathbf D(\mathbf x),\qquad
+\dot m=-\frac{c_1}{c_2}u.\]</div>
 <p>Writing <span class="math notranslate nohighlight">\(w=1+f\cos L+g\sin L\)</span> and <span class="math notranslate nohighlight">\(s^2=1+h^2+k^2\)</span>, the coefficients are</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\mathbf B=\sqrt{\frac{p}{\mu}}
+\[\begin{split}\mathbf B=\sqrt{\frac{p}{\mu}}
 \begin{bmatrix}
 0 &amp; 2p/w &amp; 0 \\
 \sin L &amp; ((1+w)\cos L+f)/w &amp; -g(h\sin L-k\cos L)/w \\
@@ -578,12 +567,9 @@
 0 &amp; 0 &amp; s^2\cos L/(2w) \\
 0 &amp; 0 &amp; s^2\sin L/(2w) \\
 0 &amp; 0 &amp; (h\sin L-k\cos L)/w
-\end{bmatrix},\qquad
-\end{split}\]</div>
+\end{bmatrix},\qquad\end{split}\]</div>
 <div class="math notranslate nohighlight">
-\[
-\mathbf D=\begin{bmatrix}0&amp;0&amp;0&amp;0&amp;0&amp;\sqrt{\mu/p^3}\,w^2\end{bmatrix}^{T}.
-\]</div>
+\[\mathbf D=\begin{bmatrix}0&amp;0&amp;0&amp;0&amp;0&amp;\sqrt{\mu/p^3}\,w^2\end{bmatrix}^{T}.\]</div>
 <p>We construct the equations symbolically with <a class="reference external" href="https://bluescarni.github.io/heyoka.py/">heyoka.py</a>, which <code class="docutils literal notranslate"><span class="pre">pykep</span></code> uses for its Taylor integrators.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -644,9 +630,7 @@
 </div>
 <p>With costates <span class="math notranslate nohighlight">\(\boldsymbol\lambda_x\)</span> and <span class="math notranslate nohighlight">\(\lambda_m\)</span>, the normal Hamiltonian is</p>
 <div class="math notranslate nohighlight">
-\[
-H=1+\boldsymbol\lambda_x\cdot\dot{\mathbf x}+\lambda_m\dot m.
-\]</div>
+\[H=1+\boldsymbol\lambda_x\cdot\dot{\mathbf x}+\lambda_m\dot m.\]</div>
 <p>Its additive <span class="math notranslate nohighlight">\(1\)</span> fixes the normal multiplier. Do not remove it when imposing the free-time condition: <span class="math notranslate nohighlight">\(H(t_f)=0\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -660,10 +644,8 @@ H=1+\boldsymbol\lambda_x\cdot\dot{\mathbf x}+\lambda_m\dot m.
 <p>The <a class="reference external" href="https://bluescarni.github.io/heyoka.py/">heyoka.py</a> parameters are <span class="math notranslate nohighlight">\([\mu,c_1,c_2]\)</span>. We will nondimensionalize all quantities before integrating.</p>
 <p>For the full state <span class="math notranslate nohighlight">\(\mathbf q=(\mathbf x,m)\)</span> and costate <span class="math notranslate nohighlight">\(\boldsymbol\lambda=(\boldsymbol\lambda_x,\lambda_m)\)</span>, Hamilton’s equations are</p>
 <div class="math notranslate nohighlight">
-\[
-\dot{\mathbf q}=\frac{\partial H}{\partial\boldsymbol\lambda},\qquad
-\dot{\boldsymbol\lambda}=-\frac{\partial H}{\partial\mathbf q}.
-\]</div>
+\[\dot{\mathbf q}=\frac{\partial H}{\partial\boldsymbol\lambda},\qquad
+\dot{\boldsymbol\lambda}=-\frac{\partial H}{\partial\mathbf q}.\]</div>
 <p>Differentiate before substituting the minimizing control.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -776,13 +758,11 @@ H=1+\boldsymbol\lambda_x\cdot\dot{\mathbf x}+\lambda_m\dot m.
 </div>
 <p>The eight unknowns are <span class="math notranslate nohighlight">\(\mathbf z=(\boldsymbol\lambda_x(0),\lambda_m(0),t_f)\)</span>. Their eight residuals are</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\mathbf F(\mathbf z)=\begin{bmatrix}
+\[\begin{split}\mathbf F(\mathbf z)=\begin{bmatrix}
 \mathbf x(t_f)-\mathbf x_f \\
 \lambda_m(t_f) \\
 H(t_f)
-\end{bmatrix}=\mathbf 0.
-\end{split}\]</div>
+\end{bmatrix}=\mathbf 0.\end{split}\]</div>
 <p>The first six fix the terminal orbit state, the seventh comes from free final mass, and the last from free final time with a fixed terminal state. These mutable integrators are reused, so these functions are not thread-safe.</p>
 <p>For <span class="math notranslate nohighlight">\(\mathbf y=(\mathbf x,m,\boldsymbol\lambda_x,\lambda_m)\)</span>, let <span class="math notranslate nohighlight">\(S=\partial\mathbf y(t_f)/\partial\boldsymbol\lambda(0)\)</span>. The variational equations supply <span class="math notranslate nohighlight">\(S\)</span>; the final-time derivative is <span class="math notranslate nohighlight">\(\dot{\mathbf y}(t_f)\)</span>. Thus the last Jacobian row is <span class="math notranslate nohighlight">\(\nabla H\,[S\;\dot{\mathbf y}]\)</span>. For this autonomous problem its last entry is zero analytically, but computing it also makes the chain rule visible.</p>
 <p>The final time is measured from departure, not an absolute epoch. A moving target would add its own time derivative to the terminal-state residuals and modify the free-time transversality condition.</p>
@@ -861,7 +841,7 @@ H(t_f)
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Flight time: 255.703 days
 Final mass: 1049.434 kg
-Residual norm: 2.649e-12
+Residual norm: 2.646e-12
 </pre></div>
 </div>
 </div>

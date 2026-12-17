@@ -238,15 +238,7 @@
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl.html">Sims-Flanagan: planet to plane low-thrust transfer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl_alpha.html">Sims-Flanagan: planet to plane low-thrust transfer (with Alpha encoding)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_point2point.html">Zero-Order Hold I</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_pl2pl.html">Zero-Order Hold II</a></li>
-
-
-
-
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Multiple Gravity Assist (MGA)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_mga_1dsm.html">Multiple Gravity Assist with one DSM (MGA-1DSM)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_pl2pl_N_impulses.html">Multiple impulses: planet to planet transfer</a></li>
@@ -555,9 +547,7 @@ mimicking natural evolution.</p>
 <p>where <span class="math notranslate nohighlight">\(T\)</span> is the total time of flight. This encoding ensures that all possible grids are equally probable if the <span class="math notranslate nohighlight">\(\alpha\)</span> are uniformly distributed in [0,1].</p>
 <p>In the <span class="math notranslate nohighlight">\(\eta\)</span> encoding <span class="math notranslate nohighlight">\(n\)</span> time of flights <span class="math notranslate nohighlight">\(T_i\)</span> are defined as:</p>
 <div class="math notranslate nohighlight">
-\[
-T_i = \left(T_{max} - \sum_{j=0}^{(i-1)}T_j\right) \eta_i
-\]</div>
+\[T_i = \left(T_{max} - \sum_{j=0}^{(i-1)}T_j\right) \eta_i\]</div>
 <p>where <span class="math notranslate nohighlight">\(T_{max}\)</span> is the maximum total time of flight, which will only happen if <span class="math notranslate nohighlight">\(\eta_{n}=1\)</span>. This encoding DOES NOT ensure that all possible grids are equally probable if the <span class="math notranslate nohighlight">\(\eta\)</span> are uniformly distributed in [0,1].</p>
 <p>We start, as often, with some fundamental imports:</p>
 </div>

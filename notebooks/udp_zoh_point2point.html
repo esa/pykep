@@ -238,15 +238,7 @@
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl.html">Sims-Flanagan: planet to plane low-thrust transfer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl_alpha.html">Sims-Flanagan: planet to plane low-thrust transfer (with Alpha encoding)</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Zero-Order Hold I</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_pl2pl.html">Zero-Order Hold II</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_mga.html">Multiple Gravity Assist (MGA)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_mga_1dsm.html">Multiple Gravity Assist with one DSM (MGA-1DSM)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_pl2pl_N_impulses.html">Multiple impulses: planet to planet transfer</a></li>
@@ -526,19 +518,12 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Zero-Order Hold I</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decision-vectors-and-time-encoding">Decision vectors and time encoding</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-vs-softmax-time-grids">Uniform vs softmax time grids</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decision-variables-and-time-grid">Decision variables and time grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-body-dynamics-cartesian">Two-body dynamics (Cartesian)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-body-dynamics-modified-equinoctial-elements">Two-body dynamics (Modified Equinoctial Elements)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#circular-restricted-three-body-problem">Circular Restricted Three-Body Problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solar-sail-dynamics">Solar-sail dynamics</a></li>
 </ul>
-</li>
-</ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#two-body-dynamics-cartesian">Two-body dynamics (Cartesian)</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#two-body-dynamics-modified-equinoctial-elements">Two-body dynamics (Modified Equinoctial Elements)</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#circular-restricted-three-body-problem-cr3bp">Circular Restricted Three-Body Problem (CR3BP)</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#solar-sail-dynamics">Solar-sail dynamics</a></li>
-</ul>
-
             </nav>
         </div>
     </div>
@@ -551,74 +536,25 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="zero-order-hold-i">
 <h1>Zero-Order Hold I<a class="headerlink" href="#zero-order-hold-i" title="Link to this heading">#</a></h1>
-<p>This tutorial shows how to solve benchmark problems from the TOPS database (Trajectory Optimisation Problems in Space) using pykep wrappers based on the Zero-Order Hold (ZOH) transcription described in <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../bibliography.html#id21" title="Dario Izzo, Harry Holt, Giacomo Acciarini, Laurent Beauregard, and Yuri Shimane. A practical guide to implementing generic zero-hold interplanetary trajectory legs. In Proceedings of the 30th International Symposium on Space Flight Dynamics (ISSFD). Toulouse, France, 2026. Oral presentation.">IHA+26</a>]</span>.</p>
-<p>We focus on four benchmark families exposed in the gym module:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="../gym.html#pykep.trajopt.gym.tops_twobody" title="pykep.trajopt.gym.tops_twobody"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.gym.tops_twobody</span></code></a> (two-body, Cartesian state)</p></li>
-<li><p><a class="reference internal" href="../gym.html#pykep.trajopt.gym.tops_mee" title="pykep.trajopt.gym.tops_mee"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.gym.tops_mee</span></code></a> (two-body, modified equinoctial elements)</p></li>
-<li><p><a class="reference internal" href="../gym.html#pykep.trajopt.gym.tops_cr3bp" title="pykep.trajopt.gym.tops_cr3bp"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.gym.tops_cr3bp</span></code></a> (CR3BP)</p></li>
-<li><p><a class="reference internal" href="../gym.html#pykep.trajopt.gym.tops_ss" title="pykep.trajopt.gym.tops_ss"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.gym.tops_ss</span></code></a> (solar sailing)</p></li>
-</ul>
-<p>All of them are Non-Linear Programming Problems, in a UDP format compatible with pygmo <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../bibliography.html#id9" title="Francesco Biscani and Dario Izzo. A parallel global multiobjective framework for optimization: pagmo. Journal of Open Source Software, 5(53):2338, 2020.">BI20</a>]</span>,
-and all follow the same workflow:</p>
-<ol class="arabic simple">
-<li><p>instantiate a TOPS benchmark wrapper,</p></li>
-<li><p>build <code class="docutils literal notranslate"><span class="pre">pg.problem</span></code>,</p></li>
-<li><p>verify analytical gradients against finite differences,</p></li>
-<li><p>solve with IPOPT,</p></li>
-<li><p>inspect the trajectory and controls.</p></li>
-</ol>
-<p>For API details and background material, see:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="../trajopt.html"><span class="std std-doc">Trajectory optimization API</span></a></p></li>
-<li><p><a class="reference internal" href="../gym.html"><span class="std std-doc">TOPS benchmark overview</span></a></p></li>
-<li><p><a class="reference internal" href="leg_zoh.html"><span class="std std-doc">Zero-Order Hold leg tutorial</span></a></p></li>
-</ul>
-<section id="decision-vectors-and-time-encoding">
-<h2>Decision vectors and time encoding<a class="headerlink" href="#decision-vectors-and-time-encoding" title="Link to this heading">#</a></h2>
-<p>The wrappers in this notebook are built on:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="../trajopt.html#pykep.trajopt.zoh_point2point" title="pykep.trajopt.zoh_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.zoh_point2point</span></code></a> (low-thrust)</p></li>
-<li><p><a class="reference internal" href="../trajopt.html#pykep.trajopt.zoh_ss_point2point" title="pykep.trajopt.zoh_ss_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.zoh_ss_point2point</span></code></a> (solar-sail)</p></li>
-</ul>
-<p>For <a class="reference internal" href="../trajopt.html#pykep.trajopt.zoh_point2point" title="pykep.trajopt.zoh_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.zoh_point2point</span></code></a>, the decision vector is:</p>
+<p>This tutorial uses the TOPS benchmark wrappers in <code class="docutils literal notranslate"><span class="pre">pykep.trajopt.gym</span></code> with single or multiple shooting. Set <code class="docutils literal notranslate"><span class="pre">use_ms</span></code> in the setup cell to choose the transcription. Multiple shooting adds interior states, initialized from the current controls and time grid.</p>
+<section id="decision-variables-and-time-grid">
+<h2>Decision variables and time grid<a class="headerlink" href="#decision-variables-and-time-grid" title="Link to this heading">#</a></h2>
+<p>For low-thrust point-to-point problems, each segment has a throttle and a unit direction:</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf{x} = [m_f] + [T_0, i_{x0}, i_{y0}, i_{z0}] + \cdots + [T_{N-1}, i_{x,N-1}, i_{y,N-1}, i_{z,N-1}] + [tof] (+ [w_0,\ldots,w_{N-1}])
-\]</div>
-<p>where:</p>
-<ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(m_f\)</span> is the final mass,</p></li>
-<li><p><span class="math notranslate nohighlight">\((T_k, i_{xk}, i_{yk}, i_{zk})\)</span> is the segment thrust magnitude and direction,</p></li>
-<li><p><span class="math notranslate nohighlight">\(tof\)</span> is total time of flight,</p></li>
-<li><p><span class="math notranslate nohighlight">\(w_k\)</span> are optional softmax weights (only for <code class="docutils literal notranslate"><span class="pre">time_encoding=&quot;softmax&quot;</span></code>).</p></li>
-</ul>
-<p>For <a class="reference internal" href="../trajopt.html#pykep.trajopt.zoh_ss_point2point" title="pykep.trajopt.zoh_ss_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.zoh_ss_point2point</span></code></a>, the decision vector is:</p>
+\[\mathbf{x} = [m_f] + [T_0, \mathbf{i}_0, \ldots, T_{N-1}, \mathbf{i}_{N-1}] + [tof] (+ [w_0,\ldots,w_{N-1}]).\]</div>
+<p>Here <span class="math notranslate nohighlight">\(m_f\)</span> is final mass, <span class="math notranslate nohighlight">\(T_k\)</span> and <span class="math notranslate nohighlight">\(\mathbf{i}_k\)</span> are segment throttle and direction, and <span class="math notranslate nohighlight">\(w_k\)</span> are optional softmax weights. Solar-sail problems instead use cone and clock angles <span class="math notranslate nohighlight">\((\alpha_k,\beta_k)\)</span> per segment.</p>
+<p>With uniform encoding, segment durations are equal. With softmax encoding,</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf{x} = [\alpha_0, \beta_0, \ldots, \alpha_{N-1}, \beta_{N-1}] + [tof] (+ [w_0,\ldots,w_{N-1}])
-\]</div>
-<p>where <span class="math notranslate nohighlight">\((\alpha_k, \beta_k)\)</span> are sail cone and clock angles (RTN frame) held constant on each segment.</p>
-<section id="uniform-vs-softmax-time-grids">
-<h3>Uniform vs softmax time grids<a class="headerlink" href="#uniform-vs-softmax-time-grids" title="Link to this heading">#</a></h3>
-<p>With <code class="docutils literal notranslate"><span class="pre">time_encoding=&quot;uniform&quot;</span></code>, segment durations are equal. With <code class="docutils literal notranslate"><span class="pre">time_encoding=&quot;softmax&quot;</span></code>, durations are learned via weights and satisfy positivity and partition of unity:</p>
-<div class="math notranslate nohighlight">
-\[
-\Delta t_k = tof\,\mathrm{softmax}(\mathbf{w})_k, \qquad t_{k+1}=t_k+\Delta t_k.
-\]</div>
-<p>We start from a two-body Cartesian case and then repeat the same solver pipeline on MEE, CR3BP, and solar-sail dynamics.</p>
-<p>This makes the notebook useful as both:</p>
-<ul class="simple">
-<li><p>a practical TOPS benchmark tutorial, and</p></li>
-<li><p>a template for your own ZOH-based optimization studies.</p></li>
-</ul>
-<p>First, import the required packages.</p>
+\[\Delta t_k = tof\,\mathrm{softmax}(\mathbf{w})_k, \qquad t_{k+1}=t_k+\Delta t_k.\]</div>
+<p>All examples share this setup. Set <code class="docutils literal notranslate"><span class="pre">use_ms=True</span></code> to use mutiple-shooting and thus add interior states to the decision variables; the notebook initializes them before gradient checks and optimization.</p>
+<p>Import the required packages.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Core numerics, optimization, and plotting imports used throughout the tutorial</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pykep</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pk</span> 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pygmo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pygmo_plugins_nonfree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ppnf</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
 </pre></div>
@@ -629,49 +565,62 @@ and all follow the same workflow:</p>
 <p>We use IPOPT with strict tolerances so the gradient checks and feasibility status are meaningful when comparing benchmark instances.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># IPOPT reference setup used consistently across all TOPS sections</span>
-<span class="n">ipopt_integer_options</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"max_iter"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>
-<span class="p">}</span>
-<span class="n">ipopt_numeric_options</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-10</span><span class="p">,</span>
-<span class="p">}</span>
-<span class="n">ipopt_string_options</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"sb"</span><span class="p">:</span> <span class="s2">"yes"</span><span class="p">,</span>
-<span class="p">}</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set True to use multiple shooting in all examples</span>
+<span class="n">use_ms</span> <span class="o">=</span> <span class="kc">True</span>
 
 <span class="n">ipopt</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">ipopt</span><span class="p">()</span>
-<span class="n">ipopt</span><span class="o">.</span><span class="n">set_integer_options</span><span class="p">(</span><span class="n">ipopt_integer_options</span><span class="p">)</span>
-<span class="n">ipopt</span><span class="o">.</span><span class="n">set_numeric_options</span><span class="p">(</span><span class="n">ipopt_numeric_options</span><span class="p">)</span>
-<span class="n">ipopt</span><span class="o">.</span><span class="n">set_string_options</span><span class="p">(</span><span class="n">ipopt_string_options</span><span class="p">)</span>
+<span class="n">ipopt</span><span class="o">.</span><span class="n">set_integer_options</span><span class="p">({</span><span class="s2">"max_iter"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">})</span>
+<span class="n">ipopt</span><span class="o">.</span><span class="n">set_numeric_options</span><span class="p">({</span><span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-10</span><span class="p">})</span>
+<span class="n">ipopt</span><span class="o">.</span><span class="n">set_string_options</span><span class="p">({</span><span class="s2">"sb"</span><span class="p">:</span> <span class="s2">"yes"</span><span class="p">})</span>
 <span class="n">algo</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">algorithm</span><span class="p">(</span><span class="n">ipopt</span><span class="p">)</span>
+
+<span class="c1"># If you want to use SNOPT instead of IPOPT, uncomment the following lines and set the correct path to the SNOPT library.</span>
+<span class="c1">#path_to_snopt72 = "..."</span>
+<span class="c1">#snopt = ppnf.snopt7(library=path_to_snopt72, minor_version=2, screen_output=False)</span>
+<span class="c1">#snopt.set_integer_option("Major iterations limit", 2000)</span>
+<span class="c1">#snopt.set_integer_option("Iterations limit", 20000)</span>
+<span class="c1">#snopt.set_numeric_option("Major optimality tolerance", 1e-3)</span>
+<span class="c1">#snopt.set_numeric_option("Major feasibility tolerance", 1e-12)</span>
+
+<span class="n">algo</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">algorithm</span><span class="p">(</span><span class="n">ipopt</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_initial_population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">,</span> <span class="n">use_ms</span><span class="o">=</span><span class="n">use_ms</span><span class="p">):</span>
+    <span class="n">pop</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">use_ms</span><span class="p">:</span>
+        <span class="n">pop</span><span class="o">.</span><span class="n">set_x</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">udp</span><span class="o">.</span><span class="n">guess_internal_states</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pop</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gradient_error</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="n">numerical</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">estimate_gradient_h</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">fitness</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">use_ms</span><span class="p">:</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">gradient_sparsity</span><span class="p">()</span>
+        <span class="n">analytical</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">prob</span><span class="o">.</span><span class="n">get_nf</span><span class="p">(),</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_nx</span><span class="p">()))</span>
+        <span class="n">analytical</span><span class="p">[</span><span class="n">pattern</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">pattern</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="n">udp</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">analytical</span> <span class="o">=</span> <span class="n">analytical</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">analytical</span> <span class="o">=</span> <span class="n">udp</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">numerical</span> <span class="o">-</span> <span class="n">analytical</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-</section>
-</section>
-<section class="tex2jax_ignore mathjax_ignore" id="two-body-dynamics-cartesian">
-<h1>Two-body dynamics (Cartesian)<a class="headerlink" href="#two-body-dynamics-cartesian" title="Link to this heading">#</a></h1>
-<p>This section uses a TOPS two-body benchmark wrapped by <a class="reference internal" href="../gym.html#pykep.trajopt.gym.tops_twobody" title="pykep.trajopt.gym.tops_twobody"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.gym.tops_twobody</span></code></a>.</p>
-<p>Workflow:</p>
-<ol class="arabic simple">
-<li><p>load a named TOPS case (<code class="docutils literal notranslate"><span class="pre">P0</span></code>, <code class="docutils literal notranslate"><span class="pre">P1</span></code>, …),</p></li>
-<li><p>build the pygmo problem and set feasibility tolerance,</p></li>
-<li><p>verify analytical gradients,</p></li>
-<li><p>solve with IPOPT and inspect mass / time-of-flight / geometry.</p></li>
-</ol>
+<section id="two-body-dynamics-cartesian">
+<h2>Two-body dynamics (Cartesian)<a class="headerlink" href="#two-body-dynamics-cartesian" title="Link to this heading">#</a></h2>
+<p>A TOPS two-body transfer using Cartesian states.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1) Select a TOPS benchmark case and build the wrapped UDP</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load a TOPS case and build the wrapped UDP</span>
 <span class="n">prob_name</span> <span class="o">=</span> <span class="s2">"P0"</span>
-<span class="n">udp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">trajopt</span><span class="o">.</span><span class="n">gym</span><span class="o">.</span><span class="n">tops_twobody</span><span class="p">(</span><span class="n">prob_name</span><span class="p">,</span> <span class="n">nseg</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">time_encoding</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">)</span>
+<span class="n">udp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">trajopt</span><span class="o">.</span><span class="n">gym</span><span class="o">.</span><span class="n">tops_twobody</span><span class="p">(</span>
+    <span class="n">prob_name</span><span class="p">,</span> <span class="n">nseg</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">time_encoding</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="n">use_ms</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">udp</span><span class="o">.</span><span class="n">extra_info</span><span class="p">)</span>
 
-<span class="c1"># 2) Wrap into a pygmo problem and set feasibility tolerance for reporting</span>
 <span class="n">prob</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">problem</span><span class="p">(</span><span class="n">udp</span><span class="p">)</span>
-<span class="n">prob</span><span class="o">.</span><span class="n">c_tol</span> <span class="o">=</span> <span class="mf">1e-7</span> <span class="c1"># This affects pagmo feasibility checks, not IPOPT's internal tol</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">c_tol</span> <span class="o">=</span> <span class="mf">1e-7</span>
 </pre></div>
 </div>
 </div>
@@ -681,19 +630,17 @@ and all follow the same workflow:</p>
 </div>
 </div>
 </div>
-<p>Check analytical gradients against finite differences before optimization.</p>
-<p>For these direct methods, this is a key reliability step: if this check is poor, solver behavior and convergence claims are not trustworthy.</p>
+<p>Check analytical gradients against finite differences. <code class="docutils literal notranslate"><span class="pre">gradient_error</span></code> handles dense SS gradients and sparse MS gradients.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compare analytical and finite-difference gradients at a random initial point</span>
-<span class="n">pop</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">grad_err</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">estimate_gradient_h</span><span class="p">(</span><span class="n">udp</span><span class="o">.</span><span class="n">fitness</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span> <span class="o">-</span> <span class="n">udp</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pop</span> <span class="o">=</span> <span class="n">make_initial_population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">)</span>
+<span class="n">grad_err</span> <span class="o">=</span> <span class="n">gradient_error</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">)</span>
 <span class="n">grad_err</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">grad_err</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(3.6446017148694665e-07, -2.7905344757161998e-07)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(3.3025077117443402e-08, -3.382651295180672e-08)
 </pre></div>
 </div>
 </div>
@@ -711,8 +658,8 @@ and all follow the same workflow:</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
-Objective: -0.919693557939
-Final mass: 0.919693557939
+Objective: -0.919250272498
+Final mass: 0.919250272498
 Final tof: 11.0
 </pre></div>
 </div>
@@ -725,7 +672,7 @@ Final tof: 11.0
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/a09701c22d4fce1d1b20570fcee98e1e6bea0087b3c95c00ab92d74dcd231f3e.png" src="../_images/a09701c22d4fce1d1b20570fcee98e1e6bea0087b3c95c00ab92d74dcd231f3e.png" />
+<img alt="../_images/0eef60688acdecf20335d42ce458ad3710c682169eb89ed11d858304730eae08.png" src="../_images/0eef60688acdecf20335d42ce458ad3710c682169eb89ed11d858304730eae08.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -738,25 +685,24 @@ Final tof: 11.0
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='time grid', ylabel='throttle value (nd)'&gt;
 </pre></div>
 </div>
-<img alt="../_images/cfb1bcf28b301c3bf59c87836165b66c3bb9570c0ed85cb13fbc3669f7b14f1c.png" src="../_images/cfb1bcf28b301c3bf59c87836165b66c3bb9570c0ed85cb13fbc3669f7b14f1c.png" />
+<img alt="../_images/2bc8cf8be91df6a851ec0bd5f7a49231e94f55f71be51666a1f61424a4402fb2.png" src="../_images/2bc8cf8be91df6a851ec0bd5f7a49231e94f55f71be51666a1f61424a4402fb2.png" />
 </div>
 </div>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="two-body-dynamics-modified-equinoctial-elements">
-<h1>Two-body dynamics (Modified Equinoctial Elements)<a class="headerlink" href="#two-body-dynamics-modified-equinoctial-elements" title="Link to this heading">#</a></h1>
-<p>We now solve the MEE variant through <a class="reference internal" href="../gym.html#pykep.trajopt.gym.tops_mee" title="pykep.trajopt.gym.tops_mee"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.gym.tops_mee</span></code></a>, reusing the exact same numerical pipeline.</p>
-<p>Only the internal dynamics/state representation changes; the user-facing optimization workflow remains identical.</p>
-<p>For element definitions and conversions, see <a class="reference internal" href="../elements.html"><span class="std std-doc">Elements and conversions</span></a>.</p>
+<section id="two-body-dynamics-modified-equinoctial-elements">
+<h2>Two-body dynamics (Modified Equinoctial Elements)<a class="headerlink" href="#two-body-dynamics-modified-equinoctial-elements" title="Link to this heading">#</a></h2>
+<p>The same TOPS transfer represented with modified equinoctial states.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1) Load a TOPS MEE benchmark and inspect its metadata</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load a TOPS MEE case and build the wrapped UDP</span>
 <span class="n">prob_name</span> <span class="o">=</span> <span class="s2">"P0"</span>
-<span class="n">udp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">trajopt</span><span class="o">.</span><span class="n">gym</span><span class="o">.</span><span class="n">tops_mee</span><span class="p">(</span><span class="n">prob_name</span><span class="p">,</span> <span class="n">nseg</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">time_encoding</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">)</span>
+<span class="n">udp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">trajopt</span><span class="o">.</span><span class="n">gym</span><span class="o">.</span><span class="n">tops_mee</span><span class="p">(</span>
+    <span class="n">prob_name</span><span class="p">,</span> <span class="n">nseg</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">time_encoding</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="n">use_ms</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">udp</span><span class="o">.</span><span class="n">extra_info</span><span class="p">)</span>
 
-<span class="c1"># 2) Create pygmo wrapper and harmonize feasibility tolerance across sections</span>
 <span class="n">prob</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">problem</span><span class="p">(</span><span class="n">udp</span><span class="p">)</span>
-<span class="n">prob</span><span class="o">.</span><span class="n">c_tol</span> <span class="o">=</span> <span class="mf">1e-7</span> <span class="c1"># This affects pagmo feasibility checks, not IPOPT's internal tol</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">c_tol</span> <span class="o">=</span> <span class="mf">1e-7</span>
 </pre></div>
 </div>
 </div>
@@ -768,15 +714,14 @@ Final tof: 11.0
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Gradient consistency check for the MEE benchmark</span>
-<span class="n">pop</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">grad_err</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">estimate_gradient_h</span><span class="p">(</span><span class="n">udp</span><span class="o">.</span><span class="n">fitness</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span> <span class="o">-</span> <span class="n">udp</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pop</span> <span class="o">=</span> <span class="n">make_initial_population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">)</span>
+<span class="n">grad_err</span> <span class="o">=</span> <span class="n">gradient_error</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">)</span>
 <span class="n">grad_err</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">grad_err</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(1.643901670478527e-06, -1.9111350484379841e-06)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(2.1995350683590154e-06, -1.7636214626470803e-06)
 </pre></div>
 </div>
 </div>
@@ -794,8 +739,8 @@ Final tof: 11.0
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
-Objective: -0.589100288319
-Final mass: 0.589100288319
+Objective: -0.585393567139
+Final mass: 0.585393567139
 Final tof: 60.7909197787
 </pre></div>
 </div>
@@ -808,7 +753,7 @@ Final tof: 60.7909197787
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/765dd209fb0248434c1f154062e9744d28494b8fa9989f9ed1b31313dda042d1.png" src="../_images/765dd209fb0248434c1f154062e9744d28494b8fa9989f9ed1b31313dda042d1.png" />
+<img alt="../_images/e7cb490237074ba60cd82ce2ff55c6ff3b0571aa96f9ab4a7b9fa353b00a3a75.png" src="../_images/e7cb490237074ba60cd82ce2ff55c6ff3b0571aa96f9ab4a7b9fa353b00a3a75.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -821,25 +766,24 @@ Final tof: 60.7909197787
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='time grid', ylabel='throttle value (nd)'&gt;
 </pre></div>
 </div>
-<img alt="../_images/d7d941119db3988375ea6dc9706cde4e656fd8394d4daf5335baf1403435b1ef.png" src="../_images/d7d941119db3988375ea6dc9706cde4e656fd8394d4daf5335baf1403435b1ef.png" />
+<img alt="../_images/a1e56901029966dc93a264760c4bb5170d342c2ca2bf6fb146c00736cad80e96.png" src="../_images/a1e56901029966dc93a264760c4bb5170d342c2ca2bf6fb146c00736cad80e96.png" />
 </div>
 </div>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="circular-restricted-three-body-problem-cr3bp">
-<h1>Circular Restricted Three-Body Problem (CR3BP)<a class="headerlink" href="#circular-restricted-three-body-problem-cr3bp" title="Link to this heading">#</a></h1>
-<p>This section uses <a class="reference internal" href="../gym.html#pykep.trajopt.gym.tops_cr3bp" title="pykep.trajopt.gym.tops_cr3bp"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.gym.tops_cr3bp</span></code></a>.</p>
-<p>The wrapper configures the CR3BP-specific dynamics and parameters internally, while keeping the same optimizer and validation structure used in previous sections.</p>
-<p>For model background, see <a class="reference internal" href="../propagation.html"><span class="std std-doc">CR3BP dynamics</span></a>.</p>
+<section id="circular-restricted-three-body-problem">
+<h2>Circular Restricted Three-Body Problem<a class="headerlink" href="#circular-restricted-three-body-problem" title="Link to this heading">#</a></h2>
+<p>A TOPS CR3BP case with model parameters configured by the gym wrapper.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1) Load a TOPS CR3BP benchmark</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load a TOPS CR3BP case</span>
 <span class="n">prob_name</span> <span class="o">=</span> <span class="s2">"P0"</span>
-<span class="n">udp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">trajopt</span><span class="o">.</span><span class="n">gym</span><span class="o">.</span><span class="n">tops_cr3bp</span><span class="p">(</span><span class="n">prob_name</span><span class="p">,</span> <span class="n">nseg</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">time_encoding</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">)</span>
+<span class="n">udp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">trajopt</span><span class="o">.</span><span class="n">gym</span><span class="o">.</span><span class="n">tops_cr3bp</span><span class="p">(</span>
+    <span class="n">prob_name</span><span class="p">,</span> <span class="n">nseg</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">time_encoding</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="n">use_ms</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">udp</span><span class="o">.</span><span class="n">extra_info</span><span class="p">)</span>
 
-<span class="c1"># 2) Wrap for optimization</span>
 <span class="n">prob</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">problem</span><span class="p">(</span><span class="n">udp</span><span class="p">)</span>
-<span class="n">prob</span><span class="o">.</span><span class="n">c_tol</span> <span class="o">=</span> <span class="mf">1e-7</span> <span class="c1"># This affects pagmo feasibility checks, not IPOPT's internal tol</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">c_tol</span> <span class="o">=</span> <span class="mf">1e-7</span>
 </pre></div>
 </div>
 </div>
@@ -851,15 +795,14 @@ Final tof: 60.7909197787
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Gradient consistency check for the CR3BP benchmark</span>
-<span class="n">pop</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">grad_err</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">estimate_gradient_h</span><span class="p">(</span><span class="n">udp</span><span class="o">.</span><span class="n">fitness</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span> <span class="o">-</span> <span class="n">udp</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pop</span> <span class="o">=</span> <span class="n">make_initial_population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">)</span>
+<span class="n">grad_err</span> <span class="o">=</span> <span class="n">gradient_error</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">)</span>
 <span class="n">grad_err</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">grad_err</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(1.4835070419449287e-06, -1.1432011767231742e-06)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(5.1383684773753657e-07, -4.9011066651817592e-07)
 </pre></div>
 </div>
 </div>
@@ -877,8 +820,8 @@ Final tof: 60.7909197787
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
-Objective: -0.946927194474
-Final mass: 0.946927194474
+Objective: -0.984199426148
+Final mass: 0.984199426148
 Final tof: 5.0
 </pre></div>
 </div>
@@ -891,7 +834,7 @@ Final tof: 5.0
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/5e9c49dd7d9edb877ad5a54f2b5a18c4fb83b81d5ff8a6ddc7d827d741fdf704.png" src="../_images/5e9c49dd7d9edb877ad5a54f2b5a18c4fb83b81d5ff8a6ddc7d827d741fdf704.png" />
+<img alt="../_images/7fcd096e19437fdb4ad12a8e1b6f836cd4f13231c6dacec516efeb9f57522d9d.png" src="../_images/7fcd096e19437fdb4ad12a8e1b6f836cd4f13231c6dacec516efeb9f57522d9d.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -901,25 +844,23 @@ Final tof: 5.0
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/0b1684549596a159989e28c50a269c359db8672a7548a538f33e47f8288ef874.png" src="../_images/0b1684549596a159989e28c50a269c359db8672a7548a538f33e47f8288ef874.png" />
+<img alt="../_images/d7289e8306ffbeb3c7035821c87ada1d24180048780f8ab4284222a502e6730f.png" src="../_images/d7289e8306ffbeb3c7035821c87ada1d24180048780f8ab4284222a502e6730f.png" />
 </div>
 </div>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="solar-sail-dynamics">
-<h1>Solar-sail dynamics<a class="headerlink" href="#solar-sail-dynamics" title="Link to this heading">#</a></h1>
-<p>Finally, we solve a TOPS solar-sail benchmark with <a class="reference internal" href="../gym.html#pykep.trajopt.gym.tops_ss" title="pykep.trajopt.gym.tops_ss"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.gym.tops_ss</span></code></a>, internally based on <a class="reference internal" href="../trajopt.html#pykep.trajopt.zoh_ss_point2point" title="pykep.trajopt.zoh_ss_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.zoh_ss_point2point</span></code></a>.</p>
-<p>As above, we keep the same verification-and-solve protocol (gradient check, IPOPT solve, trajectory inspection), so results are directly comparable across dynamics.</p>
-<p>For additional sail-leg details, see the <a class="reference internal" href="leg_zoh.html"><span class="std std-doc">Zero-Order Hold leg tutorial</span></a> and <a class="reference internal" href="../trajopt.html"><span class="std std-doc">Trajectory optimization API</span></a>.</p>
+<section id="solar-sail-dynamics">
+<h2>Solar-sail dynamics<a class="headerlink" href="#solar-sail-dynamics" title="Link to this heading">#</a></h2>
+<p>The solar-sail wrapper uses the same <code class="docutils literal notranslate"><span class="pre">use_ms</span></code> setting. Its controls are the cone and clock angles; it has no mass or throttle variables.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1) Load a TOPS solar-sail benchmark</span>
-<span class="n">prob_name</span> <span class="o">=</span> <span class="s2">"P1"</span>
-<span class="n">udp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">trajopt</span><span class="o">.</span><span class="n">gym</span><span class="o">.</span><span class="n">tops_ss</span><span class="p">(</span><span class="n">prob_name</span><span class="p">,</span> <span class="n">nseg</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">time_encoding</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob_name</span> <span class="o">=</span> <span class="s2">"P1"</span>
+<span class="n">udp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">trajopt</span><span class="o">.</span><span class="n">gym</span><span class="o">.</span><span class="n">tops_ss</span><span class="p">(</span>
+    <span class="n">prob_name</span><span class="p">,</span> <span class="n">nseg</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">time_encoding</span><span class="o">=</span><span class="s2">"uniform"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="n">use_ms</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">udp</span><span class="o">.</span><span class="n">extra_info</span><span class="p">)</span>
-
-<span class="c1"># 2) Build pygmo wrapper</span>
 <span class="n">prob</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">problem</span><span class="p">(</span><span class="n">udp</span><span class="p">)</span>
-<span class="n">prob</span><span class="o">.</span><span class="n">c_tol</span> <span class="o">=</span> <span class="mf">1e-7</span> <span class="c1"># This affects pagmo feasibility checks, not IPOPT's internal tol</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">c_tol</span> <span class="o">=</span> <span class="mf">1e-7</span>
+<span class="n">tof_index</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">udp</span><span class="o">.</span><span class="n">nseg</span>
 </pre></div>
 </div>
 </div>
@@ -931,31 +872,29 @@ Final tof: 5.0
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Gradient consistency check for the solar-sail benchmark</span>
-<span class="n">pop</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">grad_err</span> <span class="o">=</span> <span class="n">pg</span><span class="o">.</span><span class="n">estimate_gradient_h</span><span class="p">(</span><span class="n">udp</span><span class="o">.</span><span class="n">fitness</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span> <span class="o">-</span> <span class="n">udp</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pop</span> <span class="o">=</span> <span class="n">make_initial_population</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">)</span>
+<span class="n">grad_err</span> <span class="o">=</span> <span class="n">gradient_error</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="n">udp</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">)</span>
 <span class="n">grad_err</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">grad_err</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(1.6336881770939726e-05, -7.4573648817022331e-05)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(6.3735917898988248e-07, -7.8435943162702415e-07)
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Solve and summarize (for zoh_ss_point2point, tof is the last decision variable)</span>
-<span class="n">pop</span> <span class="o">=</span> <span class="n">algo</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">pop</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">feasibility_f</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">champion_f</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pop</span> <span class="o">=</span> <span class="n">algo</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">pop</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Feasible:"</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">feasibility_f</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">champion_f</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Objective:"</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_f</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Final tof:"</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">udp</span><span class="o">.</span><span class="n">TIME</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Final tof:"</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">champion_x</span><span class="p">[</span><span class="n">tof_index</span><span class="p">]</span> <span class="o">*</span> <span class="n">udp</span><span class="o">.</span><span class="n">TIME</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Feasible: True
 Objective: 180.0
 Final tof: 180.0
 </pre></div>
@@ -969,9 +908,10 @@ Final tof: 180.0
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/51e18db6b0254d88d762207625204ee7c96f092e938de1729841cb229350547d.png" src="../_images/51e18db6b0254d88d762207625204ee7c96f092e938de1729841cb229350547d.png" />
+<img alt="../_images/cc65d4db9b4ad084bbb107d2d7202d7956818f925e0e632e0daa30cef16429f0.png" src="../_images/cc65d4db9b4ad084bbb107d2d7202d7956818f925e0e632e0daa30cef16429f0.png" />
 </div>
 </div>
+</section>
 </section>
 
 
@@ -1021,19 +961,12 @@ Final tof: 180.0
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Zero-Order Hold I</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decision-vectors-and-time-encoding">Decision vectors and time encoding</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-vs-softmax-time-grids">Uniform vs softmax time grids</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decision-variables-and-time-grid">Decision variables and time grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-body-dynamics-cartesian">Two-body dynamics (Cartesian)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-body-dynamics-modified-equinoctial-elements">Two-body dynamics (Modified Equinoctial Elements)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#circular-restricted-three-body-problem">Circular Restricted Three-Body Problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solar-sail-dynamics">Solar-sail dynamics</a></li>
 </ul>
-</li>
-</ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#two-body-dynamics-cartesian">Two-body dynamics (Cartesian)</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#two-body-dynamics-modified-equinoctial-elements">Two-body dynamics (Modified Equinoctial Elements)</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#circular-restricted-three-body-problem-cr3bp">Circular Restricted Three-Body Problem (CR3BP)</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#solar-sail-dynamics">Solar-sail dynamics</a></li>
-</ul>
-
   </nav></div>
 
 </div></div>

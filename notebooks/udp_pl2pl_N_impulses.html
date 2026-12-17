@@ -238,15 +238,7 @@
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl.html">Sims-Flanagan: planet to plane low-thrust transfer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl_alpha.html">Sims-Flanagan: planet to plane low-thrust transfer (with Alpha encoding)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_point2point.html">Zero-Order Hold I</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_pl2pl.html">Zero-Order Hold II</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_mga.html">Multiple Gravity Assist (MGA)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_mga_1dsm.html">Multiple Gravity Assist with one DSM (MGA-1DSM)</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Multiple impulses: planet to planet transfer</a></li>
@@ -545,9 +537,7 @@
 <p>In this tutorial, we use the <a class="reference internal" href="../trajopt.html#pykep.trajopt.pl2pl_N_impulses" title="pykep.trajopt.pl2pl_N_impulses"><code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.trajopt.pl2pl_N_impulses</span></code></a> to study a single direct transfer between planets.</p>
 <p>The encoding is original with <code class="docutils literal notranslate"><span class="pre">pykep</span></code> and makes use of a decision vector (chromosome) in the form:</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf x = [t_0,T] + \underbrace{[\alpha_0,u_0,v_0,\Delta V_0] + [\alpha_1,u_1,v_1,\Delta V_1] + ...}_{\text{propagations}} + \underbrace{[\alpha_{N-1}]}_{\text{Lambert}} + \underbrace{([t_f])}_{\text{Optional phase term}}
-\]</div>
+\[\mathbf x = [t_0,T] + \underbrace{[\alpha_0,u_0,v_0,\Delta V_0] + [\alpha_1,u_1,v_1,\Delta V_1] + ...}_{\text{propagations}} + \underbrace{[\alpha_{N-1}]}_{\text{Lambert}} + \underbrace{([t_f])}_{\text{Optional phase term}}\]</div>
 <p>to define an <span class="math notranslate nohighlight">\(N\)</span> impulse trajectory starting at <span class="math notranslate nohighlight">\(t_0\)</span> at the departure planet with a <span class="math notranslate nohighlight">\(\Delta V_0\)</span> and arriving at the target planet with a <span class="math notranslate nohighlight">\(\Delta V_{N-1}\)</span> and applying the remaining <span class="math notranslate nohighlight">\(\Delta V_i\)</span> at epochs encoded using the <span class="math notranslate nohighlight">\(\alpha\)</span>-encoding for times (see <a class="reference internal" href="udp_mga_1dsm.html"><span class="std std-doc">Multiple Gravity Assist (MGA)</span></a>).</p>
 <p>This optimization problem is a nice tool to visualize and study the famous “How many impulses?” question which has a very complicated answer in general.</p>
 <p>We start, as often, with some fundamental imports:</p>
@@ -616,29 +606,31 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Multi-start:
-0 6015.3320758
-1 5986.38945671
-2 5986.38945956
-3 6015.3320758
-4 6312.58212984
-5 6312.58212984
-6 6015.33207582
-7 6312.58212984
+0 5986.3894629
+1 6015.3320758
+2 5986.38945909
+3 6015.33207582
+4 5986.38946088
+5 5986.3894615
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>8 6015.33207582
-9 6312.58212984
-10 6015.3320758
-11 6015.33207581
-12 6015.33207582
-13 6015.3320758
-14 5986.3894644
-15 5986.38945956
-16 5986.38945885
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>6 5986.389468
+7 5986.38945917
+8 6015.33207581
+9 5986.38945968
+10 6206.82397716
+11 6015.33207579
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>17 5986.38945995
-18 5986.38946176
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>12 5986.38946482
+13 5986.38945657
+14 5986.38945889
+15 5986.38945836
+16 6312.58212984
+17 6015.33207582
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>18 5986.38945956
 19 6015.3320758
 The best solution found has a DV of 5.98639e+00 km/s
 </pre></div>
@@ -683,7 +675,7 @@ The best solution found has a DV of 5.98639e+00 km/s
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/25c1c2aace020e91ccd64c5f0a5749594925e4df5bdb478f1d2d7cf135eaf36a.png" src="../_images/25c1c2aace020e91ccd64c5f0a5749594925e4df5bdb478f1d2d7cf135eaf36a.png" />
+<img alt="../_images/fe365d8a10c7349188135927654f04df6041c64e1371eb00609ef56a2b7df7f2.png" src="../_images/fe365d8a10c7349188135927654f04df6041c64e1371eb00609ef56a2b7df7f2.png" />
 </div>
 </div>
 <p>… and quickly investigate a human readable format for the solution found.</p>
@@ -694,10 +686,10 @@ The best solution found has a DV of 5.98639e+00 km/s
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total DV (m/s):  5986.389456707614
-Dvs (m/s):  [219.51681069983704, 2899.334330153613, 2867.5383158541645]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total DV (m/s):  5986.389456568633
+Dvs (m/s):  [219.50938981267726, 2899.3437641697074, 2867.5363025862484]
 Total DT (days):  360.0
-Tofs (days):  [205.94321825773307, 154.0567817422669]
+Tofs (days):  [205.94303896256466, 154.05696103743531]
 </pre></div>
 </div>
 </div>
@@ -713,7 +705,7 @@ Tofs (days):  [205.94321825773307, 154.0567817422669]
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/37851ee01523ac8e7ceb67623fdf1b7d89063e798566cebece765729988c91e6.png" src="../_images/37851ee01523ac8e7ceb67623fdf1b7d89063e798566cebece765729988c91e6.png" />
+<img alt="../_images/6a1ddfc4f58ffe70620e9c7e4e65ecd5880fb4bcf3dbeb49084a22d487ff1168.png" src="../_images/6a1ddfc4f58ffe70620e9c7e4e65ecd5880fb4bcf3dbeb49084a22d487ff1168.png" />
 </div>
 </div>
 <p>… the primer vector goes above one this trajevtory IS NOT OPTIMAL. We need more impulses. Lets add one.</p>
@@ -741,49 +733,49 @@ Tofs (days):  [205.94321825773307, 154.0567817422669]
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Multi-start:
-0 6015.3320758
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1 6015.33207588
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0 6015.33207595
+1 5986.38945629
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 5986.38945625
-3 5986.38945627
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2 6015.33207583
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4 5986.38945627
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3 5986.38945629
+4 5937.92739069
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5 6015.33207581
-6 6015.4406176
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5 5986.38945625
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>7 6015.33207596
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>6 5986.44305083
+7 5986.38945627
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>8 6015.41546839
-9 5937.92739667
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>8 6015.3320783
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>10 5986.44329516
-11 5986.38945628
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9 5980.19834655
+10 5986.38945631
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>11 5986.38945626
 12 6312.58212984
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>13 5986.38945626
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>13 5986.38945628
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>14 5937.927397
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>14 5986.45002022
+15 6015.48688634
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>15 5986.44302325
-16 5980.12401956
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>16 6015.33207587
+17 5986.38945627
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>17 5986.38945626
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>18 5986.44294974
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>18 6015.33207592
 19 5986.38945625
 The best solution found has a DV of 5.93793e+00 km/s
 </pre></div>
@@ -797,7 +789,7 @@ The best solution found has a DV of 5.93793e+00 km/s
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/f17c73275399a799af9f8a8adf8f5b05085f8c1bba32b03424d8467e37149380.png" src="../_images/f17c73275399a799af9f8a8adf8f5b05085f8c1bba32b03424d8467e37149380.png" />
+<img alt="../_images/3d77cbe44c9360d451eab61b86d3e0aebe0d69908c467e2d3045f2969344e955.png" src="../_images/3d77cbe44c9360d451eab61b86d3e0aebe0d69908c467e2d3045f2969344e955.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -807,10 +799,10 @@ The best solution found has a DV of 5.93793e+00 km/s
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total DV (m/s):  5937.927396671449
-Dvs (m/s):  [197.6796331776498, 2732.2306988919145, 230.9797003141963, 2777.037364287689]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total DV (m/s):  5937.927390685572
+Dvs (m/s):  [197.68053850680772, 2732.3235721424035, 230.9785046000803, 2776.9447754362814]
 Total DT (days):  360.0
-Tofs (days):  [209.6646718354926, 102.48729970491561, 47.848028459591795]
+Tofs (days):  [209.6656335643156, 102.5163299730257, 47.818036462658654]
 </pre></div>
 </div>
 </div>
@@ -825,7 +817,7 @@ Tofs (days):  [209.6646718354926, 102.48729970491561, 47.848028459591795]
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/f93c38b78ea0d22dd60e86009d5318b7b0de5699a7e751c56034ee3a025172c6.png" src="../_images/f93c38b78ea0d22dd60e86009d5318b7b0de5699a7e751c56034ee3a025172c6.png" />
+<img alt="../_images/34c04e8ae22d7e951e5ab0d13425eedc3877206332ddf71b9831d48d0afae1ff.png" src="../_images/34c04e8ae22d7e951e5ab0d13425eedc3877206332ddf71b9831d48d0afae1ff.png" />
 </div>
 </div>
 <p>The very same trajectory is also studied in <a class="reference internal" href="primer_vector.html"><span class="std std-doc">the notebook dedicated to the primer vector</span></a> where the whole theory is also developed and coded as to show its inner workings.</p>

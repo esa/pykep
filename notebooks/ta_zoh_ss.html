@@ -238,15 +238,7 @@
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl.html">Sims-Flanagan: planet to plane low-thrust transfer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_sf_pl2pl_alpha.html">Sims-Flanagan: planet to plane low-thrust transfer (with Alpha encoding)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_point2point.html">Zero-Order Hold I</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_zoh_pl2pl.html">Zero-Order Hold II</a></li>
-
-
-
-
 <li class="toctree-l2"><a class="reference internal" href="udp_mga.html">Multiple Gravity Assist (MGA)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_mga_1dsm.html">Multiple Gravity Assist with one DSM (MGA-1DSM)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="udp_pl2pl_N_impulses.html">Multiple impulses: planet to planet transfer</a></li>
@@ -548,14 +540,12 @@
 <p>In this notebook we birefly instantiate and plot some trajectories for the dynamics of a simple solar sail, provided in <code class="xref py py-class docutils literal notranslate"><span class="pre">pykep.ta.zoh_ss</span></code>.</p>
 <p>As detailed in the documentation, the dynamics (non dimensional) is:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\left\{
+\[\begin{split}\left\{
 \begin{array}{l}
 \dot{\mathbf{r}} = \mathbf{v} \\
 \dot{\mathbf{v}} = -\frac{\mathbf{r}}{r^3} + \mathbf a_{ss} \\
 \end{array}
-\right.
-\end{split}\]</div>
+\right.\end{split}\]</div>
 <p>where the acceleration <span class="math notranslate nohighlight">\(\mathbf a_{ss}\)</span> due to the solar sail is:
 $<span class="math notranslate nohighlight">\(
 \mathbf a_{ss} = T \left(\cos\alpha \mathbf i_R + \sin\alpha\sin\beta \mathbf i_T + \sin\alpha\cos\beta \mathbf i_N\right)
@@ -704,7 +694,7 @@ T = c (1. / r^2) \cos^2\alpha
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7d9a06ead400&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7fee2f136270&gt;
 </pre></div>
 </div>
 <img alt="../_images/5feb8394cd0d2ff4f0d15d6862d03e25c020e6c86a68cdc93435564effd89417.png" src="../_images/5feb8394cd0d2ff4f0d15d6862d03e25c020e6c86a68cdc93435564effd89417.png" />
