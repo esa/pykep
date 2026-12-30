@@ -19,6 +19,7 @@
 #include <kep3/core_astro/ic2par2ic.hpp>
 #include <kep3/core_astro/kepler_equations.hpp>
 #include <kep3/core_astro/propagate_lagrangian.hpp>
+#include <kep3/core_astro/special_functions.hpp>
 
 #include "catch.hpp"
 #include "test_helpers.hpp"
@@ -172,6 +173,27 @@ TEST_CASE("correctness")
         auto &[ru, vu] = res_u.first;
         REQUIRE(kep3_tests::floating_point_error_vector(r, ru) < 1e-13);
         REQUIRE(kep3_tests::floating_point_error_vector(v, vu) < 1e-13);
+    }
+}
+
+TEST_CASE("near_parabolic")
+{
+    // The Stumpff functions tend to 1/6 and 1/2 at zero.
+    for (double z : {0., 1e-300, 1e-16, 1e-14, 1e-12, 1e-8}) {
+        REQUIRE(kep3_tests::floating_point_error(6. * kep3::stumpff_s(z), 1. - z / 20.) < 1e-15);
+        REQUIRE(kep3_tests::floating_point_error(6. * kep3::stumpff_s(-z), 1. + z / 20.) < 1e-15);
+        REQUIRE(kep3_tests::floating_point_error(2. * kep3::stumpff_c(z), 1. - z / 12.) < 1e-15);
+        REQUIRE(kep3_tests::floating_point_error(2. * kep3::stumpff_c(-z), 1. + z / 12.) < 1e-15);
+    }
+    // Propagating forth and back must return the initial state also when 1/a is (almost) zero.
+    for (double alpha : {0., 1e-15, -1e-15, 1e-13, -1e-13, 1e-9, -1e-9, 1e-6, -1e-6}) {
+        std::array<std::array<double, 3>, 2> pos_vel = {{{1., 0., 0.}, {0.3, std::sqrt(2. - 0.09 - alpha), 0.}}};
+        for (double tof : {1e-3, 1.}) {
+            auto res0 = propagate_lagrangian_u(pos_vel, tof, 1., false);
+            auto res1 = propagate_lagrangian_u(res0.first, -tof, 1., false);
+            REQUIRE(kep3_tests::floating_point_error_vector(res1.first[0], pos_vel[0]) < 1e-13);
+            REQUIRE(kep3_tests::floating_point_error_vector(res1.first[1], pos_vel[1]) < 1e-13);
+        }
     }
 }
 
