@@ -44,6 +44,31 @@ using kep3::linalg::mat63;
 using kep3::linalg::mat66;
 using xt::linalg::inv;
 
+// Assembles the state transition matrix from the Lagrange coefficients and their gradients.
+static std::array<double, 36> _assemble_stm(const mat13 &r0, const mat13 &v0, const mat36 &dr0,
+                                            const mat36 &dv0,                         // NOLINT
+                                            double F, double G, double Ft, double Gt, // NOLINT
+                                            const mat16 &dF, const mat16 &dG, const mat16 &dFt, const mat16 &dGt)
+{
+    mat31 r0T = xt::transpose(r0);
+    mat31 v0T = xt::transpose(v0);
+    mat36 Mr = F * dr0 + _dot(r0T, dF) + G * dv0 + _dot(v0T, dG);
+    mat36 Mv = Ft * dr0 + _dot(r0T, dFt) + Gt * dv0 + _dot(v0T, dGt);
+    mat66 M{};
+
+    for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t j = 0; j < 6; ++j)
+            M(i, j) = Mr(i, j);
+
+    for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t j = 0; j < 6; ++j)
+            M(i + 3, j) = Mv(i, j);
+    // ... and flatten it
+    std::array<double, 36> retval{};
+    std::copy(M.begin(), M.end(), retval.begin());
+    return retval;
+}
+
 // Here we take the lagrangian coefficient expressions for rf and vf as function of r0 and v0, and manually,
 // differentiate it to obtain the state transition matrix.
 std::array<double, 36> stm_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, double tof, // NOLINT
@@ -126,23 +151,54 @@ std::array<double, 36> stm_lagrangian(const std::array<std::array<double, 3>, 2>
         dGt = -(1 - coshDH) / Rf * da + a / Rf / Rf * (1 - coshDH) * dRf + a / Rf * sinhDH * dDH;
     }
     // 3 - And finally assemble the state transition matrix
-    mat31 r0T = xt::transpose(r0);
-    mat31 v0T = xt::transpose(v0);
-    mat36 Mr = F * dr0 + _dot(r0T, dF) + G * dv0 + _dot(v0T, dG);
-    mat36 Mv = Ft * dr0 + _dot(r0T, dFt) + Gt * dv0 + _dot(v0T, dGt);
-    mat66 M{};
+    return _assemble_stm(r0, v0, dr0, dv0, F, G, Ft, Gt, dF, dG, dFt, dGt);
+}
 
-    for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t j = 0; j < 6; ++j)
-            M(i, j) = Mr(i, j);
+// The state transition matrix for (nearly) parabolic orbits. We differentiate the Lagrange coefficients written in
+// terms of the universal functions U_n(DS, alpha), using dU_n = U_{n-1} dDS + (n U_{n+2} - DS U_{n+1}) / 2 dalpha
+std::array<double, 36> stm_lagrangian_parabolic(const std::array<std::array<double, 3>, 2> &pos_vel0, // NOLINT
+                                                double mu, double R0, double Rf,                      // NOLINT
+                                                double sigma0, double alpha, double DS,               // NOLINT
+                                                const std::array<double, 6> &U,                       // NOLINT
+                                                double F, double G, double Ft, double Gt)
+{
+    mat13 r0 = {{pos_vel0[0][0]}, {pos_vel0[0][1]}, {pos_vel0[0][2]}};
+    mat13 v0 = {{pos_vel0[1][0]}, {pos_vel0[1][1]}, {pos_vel0[1][2]}};
 
-    for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t j = 0; j < 6; ++j)
-            M(i + 3, j) = Mv(i, j);
-    // ... and flatten it
-    std::array<double, 36> retval{};
-    std::copy(M.begin(), M.end(), retval.begin());
-    return retval;
+    mat36 dr0 = xt::zeros<double>({3, 6});
+    mat36 dv0 = xt::zeros<double>({3, 6});
+    for (std::size_t i = 0; i < 3; ++i) {
+        dr0(i, i) = 1;
+        dv0(i, i + 3) = 1;
+    }
+
+    // 1 - Differentials of the basic quantities.
+    double const sqrtmu = std::sqrt(mu);
+    mat16 dR0 = 1. / R0 * _dot(r0, dr0);
+    mat16 dsigma0 = ((_dot(r0, dv0) + _dot(v0, dr0))) / sqrtmu;
+    mat16 dalpha = -2. / R0 / R0 * dR0 - 2. / mu * _dot(v0, dv0); // alpha = 2 / R0 - V0^2 / mu
+
+    // Partial derivatives of U_n with respect to alpha
+    double const U0a = -0.5 * DS * U[1];
+    double const U1a = 0.5 * (U[3] - DS * U[2]);
+    double const U2a = 0.5 * (2. * U[4] - DS * U[3]);
+    double const U3a = 0.5 * (3. * U[5] - DS * U[4]);
+
+    // From Kepler's equation: sqrt(mu) tof = R0 U1 + sigma0 U2 + U3
+    mat16 dDS = -1. / Rf * (U[1] * dR0 + U[2] * dsigma0 + (R0 * U1a + sigma0 * U2a + U3a) * dalpha);
+    mat16 dU1 = U[0] * dDS + U1a * dalpha;
+    mat16 dU2 = U[1] * dDS + U2a * dalpha;
+    mat16 dU3 = U[2] * dDS + U3a * dalpha;
+    mat16 dRf = U[0] * dR0 + U[1] * dsigma0 + (R0 * U0a + sigma0 * U1a + U2a) * dalpha
+                + (-R0 * alpha * U[1] + sigma0 * U[0] + U[1]) * dDS; // Rf = R0 U0 + sigma0 U1 + U2
+
+    // 2 - Differentials of the Lagrange coefficients
+    mat16 dF = -1. / R0 * dU2 + U[2] / R0 / R0 * dR0;
+    mat16 dG = -1. / sqrtmu * dU3; // G = tof - U3 / sqrt(mu)
+    mat16 dFt = -sqrtmu / Rf / R0 * dU1 - Ft / Rf * dRf - Ft / R0 * dR0;
+    mat16 dGt = -1. / Rf * dU2 + U[2] / Rf / Rf * dRf;
+
+    return _assemble_stm(r0, v0, dr0, dv0, F, G, Ft, Gt, dF, dG, dFt, dGt);
 }
 
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
@@ -150,8 +206,8 @@ mat66 _compute_Y(const mat31 &r0, const mat31 &v0, const mat31 &r, const mat31 &
 {
     mat31 h = _cross(r, v);
 
-    double r0_mod = std::sqrt(r0(0, 0)*r0(0, 0) + r0(1, 0)*r0(1, 0) + r0(2, 0)*r0(2, 0));
-    double r_mod = std::sqrt(r(0, 0)*r(0, 0) + r(1, 0)*r(1, 0) + r(2, 0)*r(2, 0));
+    double r0_mod = std::sqrt(r0(0, 0) * r0(0, 0) + r0(1, 0) * r0(1, 0) + r0(2, 0) * r0(2, 0));
+    double r_mod = std::sqrt(r(0, 0) * r(0, 0) + r(1, 0) * r(1, 0) + r(2, 0) * r(2, 0));
     double r3 = r_mod * r_mod * r_mod;
 
     mat32 B{};

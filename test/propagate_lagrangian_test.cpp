@@ -181,3 +181,45 @@ TEST_CASE("vectorized") {
     auto res = kep3::propagate_lagrangian_grid(pos_vel, tofs, 1.24);
     REQUIRE(res.size() == 9);
 }
+
+TEST_CASE("parabolic")
+{
+    // Starting from the pericenter with r0 = 1, v0 = sqrt(2) and mu = 1, Barker's equation reads
+    // tan(f/2) + tan(f/2)^3 / 3 = tof / sqrt(2)
+    std::array<std::array<double, 3>, 2> const pos_vel0 = {{{1., 0., 0.}, {0., 1., 1.}}};
+    for (double const D : {-20., -2., -0.3, 0., 1e-6, 0.3, 2., 20.}) { // D = tan(f/2)
+        double const tof = std::sqrt(2.) * (D + D * D * D / 3.);
+        double const r = 1. + D * D;
+        // In the perifocal frame x = 1 - D^2, y = 2 D, vx = -sqrt(2) D / r, vy = sqrt(2) / r
+        std::array<std::array<double, 3>, 2> const expected
+            = {{{1. - D * D, std::sqrt(2.) * D, std::sqrt(2.) * D}, {-std::sqrt(2.) * D / r, 1. / r, 1. / r}}};
+        auto res = propagate_lagrangian(pos_vel0, tof, 1., false).first;
+        REQUIRE(kep3_tests::floating_point_error_vector(res[0], expected[0]) < 1e-14);
+        REQUIRE(kep3_tests::floating_point_error_vector(res[1], expected[1]) < 1e-14);
+    }
+}
+
+TEST_CASE("near_parabolic")
+{
+    // Going back and forth must return the initial state, whatever the sign of the (small) energy.
+    for (double const d : {0., 1e-16, 1e-14, 1e-11, 1e-8, 1e-5, 1e-3}) {
+        for (double const sign : {1., -1.}) {
+            for (double const tof : {0.1, -1., 10., -100.}) {
+                std::array<std::array<double, 3>, 2> const pos_vel0 = {{{1., 0.1, -0.2}, {0.1, 1. + sign * d, 0.9}}};
+                double const R0 = std::sqrt(1.05);
+                double const mu = R0 * (0.01 + 1. + 0.81) / 2.;
+                auto res = propagate_lagrangian(pos_vel0, tof, mu, true);
+                auto back = propagate_lagrangian(res.first, -tof, mu, true);
+                REQUIRE(kep3_tests::floating_point_error_vector(back.first[0], pos_vel0[0]) < 1e-11);
+                REQUIRE(kep3_tests::floating_point_error_vector(back.first[1], pos_vel0[1]) < 1e-11);
+                // ... and the two state transition matrices must be one the inverse of the other
+                // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
+                auto M = xt::adapt(res.second.value(), {6, 6});
+                // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
+                auto Mb = xt::adapt(back.second.value(), {6, 6});
+                double const scale = xt::linalg::norm(M) * xt::linalg::norm(Mb);
+                REQUIRE(xt::linalg::norm(xt::linalg::dot(Mb, M) - xt::eye<double>(6)) < 1e-11 * scale);
+            }
+        }
+    }
+}

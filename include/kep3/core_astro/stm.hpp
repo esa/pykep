@@ -42,6 +42,13 @@ kep3_DLL_PUBLIC std::array<double, 36> stm_lagrangian(const std::array<std::arra
                                                       double a, double s0, double c0,      // NOLINT
                                                       double DX, double F, double G, double Ft, double Gt);
 
+// Same as above for (nearly) parabolic orbits, where the semi-major axis is not usable. The gradients are computed
+// using the universal functions U[n](DS, alpha) for n = 0..5, with alpha = 1/a, and are thus regular at alpha = 0.
+kep3_DLL_PUBLIC std::array<double, 36> stm_lagrangian_parabolic(const std::array<std::array<double, 3>, 2> &pos_vel0,
+                                                                double mu, double R0, double Rf, double sigma0,
+                                                                double alpha, double DS, const std::array<double, 6> &U,
+                                                                double F, double G, double Ft, double Gt);
+
 // For consistency we offer the same interface we have for propagate lagrangian to access Reynolds stm.
 kep3_DLL_PUBLIC std::pair<std::array<std::array<double, 3>, 2>, std::optional<std::array<double, 36>>>
 propagate_stm_reynolds(const std::array<std::array<double, 3>, 2> &pos_vel0, double tof, double mu = 1.,

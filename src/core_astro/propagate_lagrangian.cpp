@@ -8,8 +8,10 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+#include <algorithm>
 #include <array>
 #include <cmath>
+#include <limits>
 #include <optional>
 #include <stdexcept>
 #include <utility>
@@ -26,6 +28,41 @@
 
 namespace kep3
 {
+
+namespace
+{
+// Universal functions U_n(DS, alpha) = DS^n * sum_k (-alpha DS^2)^k / (n + 2k)! for n = 0..5. The series is only used
+// for abs(alpha DS^2) < 0.1, where these terms are enough to reach double precision.
+std::array<double, 6> universal_functions(double DS, double alpha)
+{
+    double const z = alpha * DS * DS;
+    std::array<double, 6> U{};
+    double lead = 1.; // DS^n / n!
+    for (auto n = 0u; n < 6u; ++n) {
+        double term = lead;
+        for (auto k = 1u; k < 10u; ++k) {
+            U[n] += term;
+            term *= -z / ((n + 2. * k - 1.) * (n + 2. * k));
+        }
+        lead *= DS / (n + 1.);
+    }
+    return U;
+}
+
+// Universal anomaly difference along a parabola (alpha = 0), from the closed form solution (Barker) of the cubic
+// sqrt(mu) tof = R0 DS + sigma0 DS^2 / 2 + DS^3 / 6
+double parabolic_DS(double tof, double mu, double R0, double sigma0)
+{
+    // With x = DS + sigma0 this is x^3 + 3 p x = 2 W, p being the semilatus rectum
+    double const p = std::max(2. * R0 - sigma0 * sigma0, 0.);
+    double const W = 3. * std::sqrt(mu) * tof + sigma0 * (3. * R0 - sigma0 * sigma0);
+    double const c = std::cbrt(std::abs(W) + std::sqrt(W * W + p * p * p));
+    if (c == 0.) {
+        return -sigma0;
+    }
+    return 2. * W / (c * c + p + p * p / c / c) - sigma0;
+}
+} // namespace
 
 /// Lagrangian propagation
 /**
@@ -50,6 +87,41 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
     double F = 0., G = 0., Ft = 0., Gt = 0.;
     double s0 = 0., c0 = 0.;
     double sigma0 = (r0[0] * v0[0] + r0[1] * v0[1] + r0[2] * v0[2]) / std::sqrt(mu);
+
+    // Parabolic and nearly parabolic case. As the energy goes to zero a diverges, and the expressions used below lose
+    // all of their digits, hence we use universal variables, which are regular at alpha = 1 / a = 0.
+    double const alpha = 2. / R0 - V02 / mu;
+    if (std::abs(alpha * R0) < 0.1) {
+        double DS = parabolic_DS(tof, mu, R0, sigma0);
+        if (std::abs(alpha) * DS * DS < 0.1) {
+            double const sqrtmu = std::sqrt(mu);
+            auto U = universal_functions(DS, alpha);
+            Rf = R0 * U[0] + sigma0 * U[1] + U[2];
+            // Newton iterations on Kepler's equation. The parabolic solution is a close initial guess.
+            for (auto i = 0u; i < 10u; ++i) {
+                double const delta = (R0 * U[1] + sigma0 * U[2] + U[3] - sqrtmu * tof) / Rf;
+                DS -= delta;
+                U = universal_functions(DS, alpha);
+                Rf = R0 * U[0] + sigma0 * U[1] + U[2];
+                if (std::abs(delta) <= 4. * std::numeric_limits<double>::epsilon() * std::abs(DS)) {
+                    break;
+                }
+            }
+            F = 1. - U[2] / R0;
+            G = (R0 * U[1] + sigma0 * U[2]) / sqrtmu;
+            Ft = -sqrtmu * U[1] / (Rf * R0);
+            Gt = 1. - U[2] / Rf;
+            for (auto i = 0u; i < 3; i++) {
+                rf[i] = F * r0[i] + G * v0[i];
+                vf[i] = Ft * r0[i] + Gt * v0[i];
+            }
+            if (stm) {
+                return {pos_velf,
+                        kep3::stm_lagrangian_parabolic(pos_vel0, mu, R0, Rf, sigma0, alpha, DS, U, F, G, Ft, Gt)};
+            }
+            return {pos_velf, std::nullopt};
+        }
+    }
 
     if (a > 0) { // Solve Kepler's equation in DE, elliptical case
         sqrta = std::sqrt(a);
@@ -158,7 +230,7 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
 
 std::vector<std::pair<std::array<std::array<double, 3>, 2>, std::optional<std::array<double, 36>>>>
 propagate_lagrangian_grid(const std::array<std::array<double, 3>, 2> &pos_vel, const std::vector<double> &time_grid,
-                       double mu, bool stm)
+                          double mu, bool stm)
 {
     auto n = time_grid.size();
     std::vector<std::pair<std::array<std::array<double, 3>, 2>, std::optional<std::array<double, 36>>>> retval(n);

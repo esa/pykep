@@ -227,3 +227,28 @@ TEST_CASE("reynolds_vs_lagrange")
         }
     }
 }
+
+TEST_CASE("propagate_lagrangian(stm) parabolic")
+{
+    // We compare to central differences for a parabolic orbit and for orbits close to it on both sides.
+    for (double const dv : {0., 1e-12, -1e-12, 1e-6, -1e-6}) {
+        for (double const tof : {1.2, -1.2, 8.}) {
+            std::array<std::array<double, 3>, 2> const pos_vel0 = {{{1., 0., 0.}, {0., 1. + dv, 1.}}};
+            // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
+            auto computed = kep3::propagate_lagrangian(pos_vel0, tof, 1., true).second.value();
+            double const h = 1e-5;
+            for (auto j = 0u; j < 6u; ++j) {
+                auto plus = pos_vel0;
+                auto minus = pos_vel0;
+                plus[j / 3][j % 3] += h;
+                minus[j / 3][j % 3] -= h;
+                auto fp = kep3::propagate_lagrangian(plus, tof, 1.).first;
+                auto fm = kep3::propagate_lagrangian(minus, tof, 1.).first;
+                for (auto i = 0u; i < 6u; ++i) {
+                    double const expected = (fp[i / 3][i % 3] - fm[i / 3][i % 3]) / (2. * h);
+                    REQUIRE(std::abs(computed[i * 6 + j] - expected) < 1e-7);
+                }
+            }
+        }
+    }
+}
