@@ -23,9 +23,8 @@ case "${KEP3_BUILD_TYPE}" in
     *314*) PYTHON_DIR="cp314-cp314" ;;
     *313*) PYTHON_DIR="cp313-cp313" ;;
     *312*) PYTHON_DIR="cp312-cp312" ;;
-    *311*) PYTHON_DIR="cp311-cp311" ;;
     *)
-        echo "Invalid build type '${KEP3_BUILD_TYPE}'. Supported: Python314t, Python314, Python313, Python312, Python311"
+        echo "Invalid build type '${KEP3_BUILD_TYPE}'. Supported: Python314t, Python314, Python313, Python312"
         exit 1
         ;;
 esac
@@ -45,9 +44,11 @@ export LD_LIBRARY_PATH="${PREFIX}/lib64:${PREFIX}/lib:${LD_LIBRARY_PATH:-}"
 export BLA_VENDOR="${BLA_VENDOR:-OpenBLAS}"
 
 # Keep Python heyoka.py and C++ heyoka versions intentionally aligned:
-# heyoka.py 7.10.1 is built against heyoka C++ 7.10.0.
-HEYOKA_PYPI_VERSION="${HEYOKA_PYPI_VERSION:-7.10.1}"
-HEYOKA_CPP_GIT_REF="${HEYOKA_CPP_GIT_REF:-v7.10.0}"
+# heyoka.py 7.15.0 is built against heyoka C++ 7.15.0 (it requires 7.15.0 <= C++ < 7.16.0).
+# NOTE: heyoka.py 7.15.0 ships wheels for Python >= 3.12 only. Old releases get
+# removed from PyPI over time: when bumping, update tools/wheel_setup.py as well.
+HEYOKA_PYPI_VERSION="${HEYOKA_PYPI_VERSION:-7.15.0}"
+HEYOKA_CPP_GIT_REF="${HEYOKA_CPP_GIT_REF:-v7.15.0}"
 
 # Upgrade Python packaging tools, install build dependencies, and install runtime dependencies from PyPI.
 "${PYBIN}/python" -m pip install --upgrade pip setuptools wheel

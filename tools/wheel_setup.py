@@ -28,7 +28,7 @@ INSTALL_REQUIRES = [
     "sgp4",
     "spiceypy",
     "pygmo",
-    "heyoka==7.10.1",
+    "heyoka==7.15.0",
 ]
 
 
