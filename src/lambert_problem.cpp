@@ -13,16 +13,20 @@
 
 #include <fmt/core.h>
 #include <fmt/ranges.h>
-#include <xtensor-blas/xlinalg.hpp>
-#include <xtensor/containers/xadapt.hpp>
 
 #include <kep3/exceptions.hpp>
 #include <kep3/lambert_problem.hpp>
+#include <kep3/linalg.hpp>
 
 namespace kep3
 {
 
-using xt::linalg::cross;
+using kep3::linalg::_cross;
+using kep3::linalg::_norm;
+using kep3::linalg::_normalize;
+using kep3::linalg::operator-;
+using kep3::linalg::operator*;
+using kep3::linalg::operator/;
 
 const std::array<double, 3> lambert_problem::default_r0 = {{1.0, 0.0, 0.0}};
 const std::array<double, 3> lambert_problem::default_r1 = {{0.0, 1.0, 0.0}};
@@ -50,23 +54,21 @@ lambert_problem::lambert_problem(const std::array<double, 3> &r0_a, const std::a
         throw std::domain_error("lambert_problem: Gravity parameter is zero or negative!");
     }
 
-    // Creating xtensor objects binded to the kep3 arrays
-    const auto rs = xt::adapt(r0_a);
-    const auto rf = xt::adapt(r1_a);
-
     // 1 - Getting lambda and T
-    m_c = xt::linalg::norm(rf - rs);
+    const auto &rs = r0_a;
+    const auto &rf = r1_a;
+    m_c = _norm(rf - rs);
 
-    double Rs = xt::linalg::norm(rs);
-    double Rf = xt::linalg::norm(rf);
+    double Rs = _norm(rs);
+    double Rf = _norm(rf);
     m_s = (m_c + Rs + Rf) / 2.0;
 
     auto irs = rs / Rs;
     auto irf = rf / Rf;
-    auto ih = cross(irs, irf);
-    ih = ih / xt::linalg::norm(ih);
+    auto ih = _cross(irs, irf);
+    _normalize(ih);
 
-    if (ih(2) == 0) {
+    if (ih[2] == 0) {
         throw std::domain_error("lambert_problem: The angular momentum vector has no z component, "
                                 "impossible to define automatically clock or "
                                 "counterclockwise");
@@ -74,22 +76,22 @@ lambert_problem::lambert_problem(const std::array<double, 3> &r0_a, const std::a
     double const lambda2 = 1.0 - m_c / m_s;
     m_lambda = std::sqrt(lambda2);
 
-    auto its = cross(ih, irs);
-    auto itf = cross(ih, irf);
-    its = its / xt::linalg::norm(its);
-    itf = itf / xt::linalg::norm(itf);
+    auto its = _cross(ih, irs);
+    auto itf = _cross(ih, irf);
+    _normalize(its);
+    _normalize(itf);
 
-    if (ih(2) < 0.0) // Transfer angle is larger than 180 degrees as seen from
+    if (ih[2] < 0.0) // Transfer angle is larger than 180 degrees as seen from
                      // above the z axis
     {
         m_lambda = -m_lambda;
-        its = -its;
-        itf = -itf;
+        its = -1. * its;
+        itf = -1. * itf;
     }
     if (cw) { // Retrograde motion
         m_lambda = -m_lambda;
-        its = -its;
-        itf = -itf;
+        its = -1. * its;
+        itf = -1. * itf;
     }
     double const lambda3 = m_lambda * lambda2;
     double const T = std::sqrt(2.0 * m_mu / m_s / m_s / m_s) * m_tof;

@@ -35,7 +35,7 @@ using kep3::linalg::_cross;
 using kep3::linalg::_dot;
 using kep3::linalg::_skew;
 using kep3::linalg::mat13;
-using kep3::linalg::mat16;
+using kep3::linalg::vec6;
 using kep3::linalg::mat31;
 using kep3::linalg::mat32;
 using kep3::linalg::mat36;
@@ -51,14 +51,14 @@ namespace
 // coefficients and their gradients.
 std::array<double, 36> assemble_stm(const std::array<std::array<double, 3>, 2> &pos_vel0, // NOLINT
                                     double F, double G, double Ft, double Gt,             // NOLINT
-                                    const mat16 &dF, const mat16 &dG, const mat16 &dFt, const mat16 &dGt)
+                                    const vec6 &dF, const vec6 &dG, const vec6 &dFt, const vec6 &dGt)
 {
     const auto &[r0, v0] = pos_vel0;
     std::array<double, 36> retval{};
     for (auto i = 0u; i < 3u; ++i) {
         for (auto j = 0u; j < 6u; ++j) {
-            retval[6u * i + j] = r0[i] * dF(0, j) + v0[i] * dG(0, j);
-            retval[6u * (i + 3u) + j] = r0[i] * dFt(0, j) + v0[i] * dGt(0, j);
+            retval[6u * i + j] = r0[i] * dF[j] + v0[i] * dG[j];
+            retval[6u * (i + 3u) + j] = r0[i] * dFt[j] + v0[i] * dGt[j];
         }
         retval[6u * i + i] += F;
         retval[6u * i + i + 3u] += G;
@@ -78,42 +78,32 @@ std::array<double, 36> stm_lagrangian(const std::array<std::array<double, 3>, 2>
                                       double a, double s0, double c0,                                   // NOLINT
                                       double DX, double F, double G, double Ft, double Gt)
 {
-    // Create xtensor fixed arrays from input (we avoid adapt as its slower in this case since all is fixed size)
-    // We use row vectors (not column) as its then more conventional for gradients as the differential goes to the
-    // end
-    mat13 r0 = {{pos_vel0[0][0]}, {pos_vel0[0][1]}, {pos_vel0[0][2]}};
-    mat13 v0 = {{pos_vel0[1][0]}, {pos_vel0[1][1]}, {pos_vel0[1][2]}};
+    const auto &[r0, v0] = pos_vel0;
 
-    // We seed the gradients with the initial dr0/dx0 and dv0/dx0
-    mat36 dr0 = xt::zeros<double>({3, 6});
-    mat36 dv0 = xt::zeros<double>({3, 6});
-    dr0(0, 0) = 1;
-    dr0(1, 1) = 1;
-    dr0(2, 2) = 1;
-    dv0(0, 3) = 1;
-    dv0(1, 4) = 1;
-    dv0(2, 5) = 1;
-
-    // 1 - We start computing the differentials of basic quantities. A differential for a scalar will be a 16 mat
-    // (gradient).
+    // 1 - We start computing the differentials of basic quantities. The differential of a scalar is a vec6 (its
+    // gradient with respect to r0, v0).
     double sqrtmu = std::sqrt(mu);
-    mat16 dV02 = 2. * _dot(v0, dv0);
-    mat16 dR0 = 1. / R0 * _dot(r0, dr0);
-    mat16 denergy = 0.5 * dV02 + mu / R0 / R0 * dR0;
-    mat16 dsigma0 = ((_dot(r0, dv0) + _dot(v0, dr0))) / sqrtmu;
-    mat16 da = mu / 2. / energy / energy * denergy; // a = -mu / 2 / energy
-    mat16 dF, dFt, dG, dGt;
+    vec6 dV02, dR0, dsigma0;
+    for (auto i = 0u; i < 3u; ++i) {
+        dV02[i + 3u] = 2. * v0[i];
+        dR0[i] = r0[i] / R0;
+        dsigma0[i] = v0[i] / sqrtmu;
+        dsigma0[i + 3u] = r0[i] / sqrtmu;
+    }
+    vec6 denergy = 0.5 * dV02 + mu / R0 / R0 * dR0;
+    vec6 da = mu / 2. / energy / energy * denergy; // a = -mu / 2 / energy
+    vec6 dF, dFt, dG, dGt;
 
     if (a > 0) { // ellipses
         double sqrta = std::sqrt(a);
         double sinDE = std::sin(DX);
         double cosDE = std::cos(DX);
 
-        mat16 ds0 = dsigma0 / sqrta - 0.5 * sigma0 / sqrta / sqrta / sqrta * da; // s0 = sigma0 / sqrta
-        mat16 dc0 = -1. / a * dR0 + R0 / a / a * da;                             // c0 = (1- R/a)
-        mat16 dDM = -1.5 * sqrtmu * tof / std::pow(sqrta, 5) * da;               // M = sqrt(mu/a**3) tof
-        mat16 dDE = (dDM - (1 - cosDE) * ds0 + sinDE * dc0) / (1 + s0 * sinDE - c0 * cosDE);
-        mat16 dRf = (1 - cosDE + 0.5 / sqrta * sigma0 * sinDE) * da + cosDE * dR0
+        vec6 ds0 = dsigma0 / sqrta - 0.5 * sigma0 / sqrta / sqrta / sqrta * da; // s0 = sigma0 / sqrta
+        vec6 dc0 = -1. / a * dR0 + R0 / a / a * da;                             // c0 = (1- R/a)
+        vec6 dDM = -1.5 * sqrtmu * tof / (a * a * sqrta) * da;               // M = sqrt(mu/a**3) tof
+        vec6 dDE = (dDM - (1 - cosDE) * ds0 + sinDE * dc0) / (1 + s0 * sinDE - c0 * cosDE);
+        vec6 dRf = (1 - cosDE + 0.5 / sqrta * sigma0 * sinDE) * da + cosDE * dR0
                     + (sigma0 * sqrta * cosDE - (R0 - a) * sinDE) * dDE
                     + sqrta * sinDE * dsigma0; // r = a + (r0 - a) * cosDE + sigma0 * sqrta * sinDE
 
@@ -131,11 +121,11 @@ std::array<double, 36> stm_lagrangian(const std::array<std::array<double, 3>, 2>
         double sinhDH = std::sinh(DX); // DX is here the hyperbolic anomaly.
         double coshDH = std::cosh(DX);
 
-        mat16 ds0 = dsigma0 / sqrta + 0.5 * sigma0 / sqrta / sqrta / sqrta * da; // s0 = sigma0 / sqrta
-        mat16 dc0 = -1. / a * dR0 + R0 / a / a * da;                             // c0 = (1- R/a)
-        mat16 dDN = 1.5 * sqrtmu * tof / std::pow(sqrta, 5) * da;                // N = sqrt(-mu/a**3) tof
-        mat16 dDH = (dDN - (coshDH - 1) * ds0 - sinhDH * dc0) / (s0 * sinhDH + c0 * coshDH - 1);
-        mat16 dRf = (1 - coshDH - 0.5 / sqrta * sigma0 * sinhDH) * da + coshDH * dR0
+        vec6 ds0 = dsigma0 / sqrta + 0.5 * sigma0 / sqrta / sqrta / sqrta * da; // s0 = sigma0 / sqrta
+        vec6 dc0 = -1. / a * dR0 + R0 / a / a * da;                             // c0 = (1- R/a)
+        vec6 dDN = 1.5 * sqrtmu * tof / (a * a * sqrta) * da;                // N = sqrt(-mu/a**3) tof
+        vec6 dDH = (dDN - (coshDH - 1) * ds0 - sinhDH * dc0) / (s0 * sinhDH + c0 * coshDH - 1);
+        vec6 dRf = (1 - coshDH - 0.5 / sqrta * sigma0 * sinhDH) * da + coshDH * dR0
                     + (sigma0 * sqrta * coshDH + (R0 - a) * sinhDH) * dDH
                     + sqrta * sinhDH * dsigma0; // r = a + (r0 - a) * coshDH + sigma0 * sqrta * sinhDH
 
@@ -165,15 +155,13 @@ std::array<double, 36> stm_lagrangian_parabolic(const std::array<std::array<doub
     double const sqrtmu = std::sqrt(mu);
 
     // 1 - We start computing the differentials of basic quantities (gradients with respect to r0, v0).
-    mat16 dR0 = xt::zeros<double>({1, 6});
-    mat16 dsigma0 = xt::zeros<double>({1, 6});
-    mat16 dalpha = xt::zeros<double>({1, 6});
+    vec6 dR0, dsigma0, dalpha;
     for (auto i = 0u; i < 3u; ++i) {
-        dR0(0, i) = r0[i] / R0;
-        dsigma0(0, i) = v0[i] / sqrtmu;
-        dsigma0(0, i + 3u) = r0[i] / sqrtmu;
-        dalpha(0, i) = -2. * r0[i] / (R0 * R0 * R0); // alpha = 2 / R0 - V0^2 / mu
-        dalpha(0, i + 3u) = -2. * v0[i] / mu;
+        dR0[i] = r0[i] / R0;
+        dsigma0[i] = v0[i] / sqrtmu;
+        dsigma0[i + 3u] = r0[i] / sqrtmu;
+        dalpha[i] = -2. * r0[i] / (R0 * R0 * R0); // alpha = 2 / R0 - V0^2 / mu
+        dalpha[i + 3u] = -2. * v0[i] / mu;
     }
 
     // 2 - The universal functions (the recursion U_n = DS^n / n! - alpha U_{n+2} is stable for short arcs) and their
@@ -191,18 +179,18 @@ std::array<double, 36> stm_lagrangian_parabolic(const std::array<std::array<doub
     double const U3a = (3. * U5 - DS * U4) / 2.;
 
     // 3 - Kepler's equation sqrt(mu) tof = R0 U1 + sigma0 U2 + U3 gives the differential of DS
-    mat16 dDS = -(U1 * dR0 + U2 * dsigma0 + (R0 * U1a + sigma0 * U2a + U3a) * dalpha) / Rf;
-    mat16 dU1 = U0 * dDS + U1a * dalpha;
-    mat16 dU2 = U1 * dDS + U2a * dalpha;
-    mat16 dU3 = U2 * dDS + U3a * dalpha;
-    mat16 dRf = U0 * dR0 + U1 * dsigma0 + (sigma0 * U0 + (1. - alpha * R0) * U1) * dDS
+    vec6 dDS = -(U1 * dR0 + U2 * dsigma0 + (R0 * U1a + sigma0 * U2a + U3a) * dalpha) / Rf;
+    vec6 dU1 = U0 * dDS + U1a * dalpha;
+    vec6 dU2 = U1 * dDS + U2a * dalpha;
+    vec6 dU3 = U2 * dDS + U3a * dalpha;
+    vec6 dRf = U0 * dR0 + U1 * dsigma0 + (sigma0 * U0 + (1. - alpha * R0) * U1) * dDS
                 + (R0 * U0a + sigma0 * U1a + U2a) * dalpha; // Rf = R0 U0 + sigma0 U1 + U2
 
     // 4 - We may now compute the differentials of the Lagrange coefficients
-    mat16 dF = U2 / R0 / R0 * dR0 - dU2 / R0;                            // F = 1 - U2 / R0
-    mat16 dG = -dU3 / sqrtmu;                                            // G = tof - U3 / sqrtmu
-    mat16 dFt = -sqrtmu / Rf / R0 * dU1 - Ft / Rf * dRf - Ft / R0 * dR0; // Ft = -sqrtmu U1 / Rf / R0
-    mat16 dGt = U2 / Rf / Rf * dRf - dU2 / Rf;                           // Gt = 1 - U2 / Rf
+    vec6 dF = U2 / R0 / R0 * dR0 - dU2 / R0;                            // F = 1 - U2 / R0
+    vec6 dG = -dU3 / sqrtmu;                                            // G = tof - U3 / sqrtmu
+    vec6 dFt = -sqrtmu / Rf / R0 * dU1 - Ft / Rf * dRf - Ft / R0 * dR0; // Ft = -sqrtmu U1 / Rf / R0
+    vec6 dGt = U2 / Rf / Rf * dRf - dU2 / Rf;                           // Gt = 1 - U2 / Rf
 
     // 5 - And finally assemble the state transition matrix
     return assemble_stm(pos_vel0, F, G, Ft, Gt, dF, dG, dFt, dGt);

@@ -66,7 +66,8 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
     double sqrta = 0.;
     double F = 0., G = 0., Ft = 0., Gt = 0.;
     double s0 = 0., c0 = 0.;
-    double sigma0 = (r0[0] * v0[0] + r0[1] * v0[1] + r0[2] * v0[2]) / std::sqrt(mu);
+    double const sqrtmu = std::sqrt(mu);
+    double sigma0 = (r0[0] * v0[0] + r0[1] * v0[1] + r0[2] * v0[2]) / sqrtmu;
 
     // Near a parabola a diverges and the expressions used for ellipses and hyperbolae lose all their digits. On arcs
     // that are short with respect to a we thus use universal variables, which are regular at alpha = 1 / a = 0.
@@ -78,7 +79,6 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
     }
 
     if (parabolic) { // Solve Kepler's equation in DS (universal anomaly difference), (nearly) parabolic case
-        double const sqrtmu = std::sqrt(mu);
         double U1 = 0., U2 = 0., delta_old = std::numeric_limits<double>::infinity();
         // Newton iterations, starting from the parabolic solution, until the correction stops decreasing.
         while (true) {
@@ -103,7 +103,7 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
         Gt = 1. - U2 / Rf;
     } else if (a > 0) { // Solve Kepler's equation in DE, elliptical case
         sqrta = std::sqrt(a);
-        double DM = std::sqrt(mu / std::pow(a, 3)) * tof;
+        double DM = sqrtmu / (a * sqrta) * tof;
         double const sinDM = std::sin(DM);
         double const cosDM = std::cos(DM);
         // Here we use the atan2 to recover the mean anomaly difference in the
@@ -117,11 +117,10 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
         c0 = (1 - R0 / a);
         // This initial guess was developed applying Lagrange expansion theorem to
         // the Kepler's equation in DE. We stopped at 3rd order.
-        double const IG = DM_cropped + c0 * sinDM - s0 * (1 - cosDM)
-                          + (c0 * cosDM - s0 * sinDM) * (c0 * sinDM + s0 * cosDM - s0)
-                          + 0.5 * (c0 * sinDM + s0 * cosDM - s0)
-                                * (2 * std::pow(c0 * cosDM - s0 * sinDM, 2)
-                                   - (c0 * sinDM + s0 * cosDM - s0) * (c0 * sinDM + s0 * cosDM));
+        double const ig_s = c0 * sinDM + s0 * cosDM - s0;
+        double const ig_c = c0 * cosDM - s0 * sinDM;
+        double const IG = DM_cropped + c0 * sinDM - s0 * (1 - cosDM) + ig_c * ig_s
+                          + 0.5 * ig_s * (2 * ig_c * ig_c - ig_s * (ig_s + s0));
 
         // Solve Kepler Equation for ellipses in DE (eccentric anomaly difference)
         const int digits = std::numeric_limits<double>::digits;
@@ -130,8 +129,11 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
         // poor IG)
 
         double DE = boost::math::tools::newton_raphson_iterate(
-            [DM_cropped, sigma0, sqrta, a, R0](double DE) {
-                return std::make_tuple(kepDE(DE, DM_cropped, sigma0, sqrta, a, R0), d_kepDE(DE, sigma0, sqrta, a, R0));
+            [DM_cropped, s0, c0](double DE) {
+                // Kepler's equation in DE (see kepDE) and its derivative, sharing the trigonometric evaluations.
+                double const sinDE = std::sin(DE);
+                double const cosDE = std::cos(DE);
+                return std::make_tuple(-DM_cropped + DE + s0 * (1 - cosDE) - c0 * sinDE, 1 + s0 * sinDE - c0 * cosDE);
             },
             IG, IG - pi, IG + pi, digits, max_iter);
         // LCOV_EXCL_START
@@ -142,17 +144,19 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
                                                 DM, sigma0, sqrta, a, R0, DE));
         }
         // LCOV_EXCL_STOP
-        Rf = a + (R0 - a) * std::cos(DE) + sigma0 * sqrta * std::sin(DE);
+        double const sinDE = std::sin(DE);
+        double const cosDE = std::cos(DE);
+        Rf = a + (R0 - a) * cosDE + sigma0 * sqrta * sinDE;
 
         // Lagrange coefficients
-        F = 1 - a / R0 * (1 - std::cos(DE));
-        G = a * sigma0 / std::sqrt(mu) * (1 - std::cos(DE)) + R0 * std::sqrt(a / mu) * std::sin(DE);
-        Ft = -std::sqrt(mu * a) / (Rf * R0) * std::sin(DE);
-        Gt = 1 - a / Rf * (1 - std::cos(DE));
+        F = 1 - a / R0 * (1 - cosDE);
+        G = a * sigma0 / sqrtmu * (1 - cosDE) + R0 * sqrta / sqrtmu * sinDE;
+        Ft = -sqrtmu * sqrta / (Rf * R0) * sinDE;
+        Gt = 1 - a / Rf * (1 - cosDE);
         DX = DE;
     } else { // Solve Kepler's equation in DH, hyperbolic case
         sqrta = std::sqrt(-a);
-        double DN = std::sqrt(-mu / a / a / a) * tof;
+        double DN = sqrtmu / (-a * sqrta) * tof;
         double IG = 0.;
         s0 = sigma0 / sqrta;
         c0 = (1 - R0 / a);
@@ -166,8 +170,11 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
         // NOTE: Halley iterates may result into instabilities (specially with a
         // poor IG)
         double DH = boost::math::tools::newton_raphson_iterate(
-            [DN, sigma0, sqrta, a, R0](double DH) {
-                return std::make_tuple(kepDH(DH, DN, sigma0, sqrta, a, R0), d_kepDH(DH, sigma0, sqrta, a, R0));
+            [DN, s0, c0](double DH) {
+                // Kepler's equation in DH (see kepDH) and its derivative, sharing the hyperbolic evaluations.
+                double const sinhDH = std::sinh(DH);
+                double const coshDH = std::cosh(DH);
+                return std::make_tuple(-DN - DH + s0 * (coshDH - 1) + c0 * sinhDH, -1. + s0 * sinhDH + c0 * coshDH);
             },
             IG, IG - 50, IG + 50, digits,
             max_iter); // TODO (dario): study this hyperbolic equation in more
@@ -184,13 +191,15 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
         // Note: the following equation, according to Battin's (4.63, pag 170), is different. I suspect a typo in Battin
         // book deriving from the confusion on the convention for the semi-majoraxis being negative. The following
         // expression instead works in this context.
-        Rf = a + (R0 - a) * std::cosh(DH) + sigma0 * sqrta * std::sinh(DH);
+        double const sinhDH = std::sinh(DH);
+        double const coshDH = std::cosh(DH);
+        Rf = a + (R0 - a) * coshDH + sigma0 * sqrta * sinhDH;
 
         // Lagrange coefficients
-        F = 1. - a / R0 * (1. - std::cosh(DH));
-        G = a * sigma0 / std::sqrt(mu) * (1. - std::cosh(DH)) + R0 * std::sqrt(-a / mu) * std::sinh(DH);
-        Ft = -std::sqrt(-mu * a) / (Rf * R0) * std::sinh(DH);
-        Gt = 1. - a / Rf * (1. - std::cosh(DH));
+        F = 1. - a / R0 * (1. - coshDH);
+        G = a * sigma0 / sqrtmu * (1. - coshDH) + R0 * sqrta / sqrtmu * sinhDH;
+        Ft = -sqrtmu * sqrta / (Rf * R0) * sinhDH;
+        Gt = 1. - a / Rf * (1. - coshDH);
         DX = DH;
     }
 
