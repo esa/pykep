@@ -194,7 +194,15 @@ In terms of base transcriptions, non-solar-sail variants are formulated on
 :class:`~pykep.trajopt.zoh_pl2pl`, while solar-sail variants use
 :class:`~pykep.trajopt.zoh_ss_pl2pl`.
 
-.. note::
+Each moving-boundary class uses the same problem names and JSON dataset as its
+fixed-boundary counterpart; the TOPS boundary states are turned into
+:class:`~pykep.planet` objects and the departure epoch is allowed to move by
+one quarter of the departure body period.
 
-	At the moment, only the fixed-boundary TOPS classes are exposed under
-	:mod:`pykep.trajopt.gym`.
+.. autoclass:: pykep.trajopt.gym.tops_twobody_mb
+
+.. autoclass:: pykep.trajopt.gym.tops_mee_mb
+
+.. autoclass:: pykep.trajopt.gym.tops_ss_mb
+
+.. autoclass:: pykep.trajopt.gym.tops_cr3bp_mb
