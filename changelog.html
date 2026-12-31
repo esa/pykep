@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; pykep 3.1.0 documentation</title>
+    <title>Changelog &#8212; pykep 3.2.0 documentation</title>
   
   
   
@@ -40,10 +40,12 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=969bf561"></script>
+    <script src="_static/documentation_options.js?v=4884ad14"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'changelog';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -181,8 +183,8 @@
       
     
     
-    <img src="_static/pykep_logo.png" class="logo__image only-light" alt="pykep 3.1.0 documentation - Home"/>
-    <img src="_static/pykep_logo.png" class="logo__image only-dark pst-js-only" alt="pykep 3.1.0 documentation - Home"/>
+    <img src="_static/pykep_logo.png" class="logo__image only-light" alt="pykep 3.2.0 documentation - Home"/>
+    <img src="_static/pykep_logo.png" class="logo__image only-dark pst-js-only" alt="pykep 3.2.0 documentation - Home"/>
   
   
 </a></div>
@@ -485,10 +487,17 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-3-1-0">3.1.0 (09-11-2026)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-3-2-0">3.2.0 (31-12-2026)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#features">Features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-system">Build system</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug fixes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-3-1-0">3.1.0 (09-11-2026)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Build system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Bug fixes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-3-0-0">3.0.0 (23-05-2026)</a></li>
@@ -505,10 +514,77 @@
                   
   <section id="changelog">
 <span id="id1"></span><h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
-<section id="changelog-3-1-0">
-<span id="id2"></span><h2>3.1.0 (09-11-2026)<a class="headerlink" href="#changelog-3-1-0" title="Link to this heading">#</a></h2>
+<section id="changelog-3-2-0">
+<span id="id2"></span><h2>3.2.0 (31-12-2026)<a class="headerlink" href="#changelog-3-2-0" title="Link to this heading">#</a></h2>
 <section id="features">
 <h3>Features<a class="headerlink" href="#features" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Added multiple-shooting versions of the zero-order-hold trajectory
+optimization problems: <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_point2point" title="pykep.trajopt.zoh_ms_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code></a>,
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_pl2pl" title="pykep.trajopt.zoh_ms_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code></a>, <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_ss_point2point" title="pykep.trajopt.zoh_ms_ss_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point</span></code></a>
+and <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_ss_pl2pl" title="pykep.trajopt.zoh_ms_ss_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl</span></code></a>. They are built on
+<a class="reference internal" href="leg.html#pykep.leg.zoh_ms" title="pykep.leg.zoh_ms"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms</span></code></a>, add the interior node states to the decision
+vector and enforce continuity via segment defects.</p></li>
+<li><p>The TOPS gym classes accept a new <code class="docutils literal notranslate"><span class="pre">ms</span></code> argument (default <code class="docutils literal notranslate"><span class="pre">False</span></code>)
+selecting the multiple-shooting transcription. Added the moving-boundary TOPS
+classes <a class="reference internal" href="gym.html#pykep.trajopt.gym.tops_twobody_mb" title="pykep.trajopt.gym.tops_twobody_mb"><code class="xref py py-class docutils literal notranslate"><span class="pre">tops_twobody_mb</span></code></a>,
+<a class="reference internal" href="gym.html#pykep.trajopt.gym.tops_mee_mb" title="pykep.trajopt.gym.tops_mee_mb"><code class="xref py py-class docutils literal notranslate"><span class="pre">tops_mee_mb</span></code></a>, <a class="reference internal" href="gym.html#pykep.trajopt.gym.tops_ss_mb" title="pykep.trajopt.gym.tops_ss_mb"><code class="xref py py-class docutils literal notranslate"><span class="pre">tops_ss_mb</span></code></a>
+and <a class="reference internal" href="gym.html#pykep.trajopt.gym.tops_cr3bp_mb" title="pykep.trajopt.gym.tops_cr3bp_mb"><code class="xref py py-class docutils literal notranslate"><span class="pre">tops_cr3bp_mb</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="propagation.html#pykep.propagate_lagrangian" title="pykep.propagate_lagrangian"><code class="xref py py-func docutils literal notranslate"><span class="pre">propagate_lagrangian()</span></code></a> now handles parabolic and near-parabolic
+orbits. On arcs that are short with respect to the semi-major axis, Kepler’s
+equation is solved in universal variables (regular at <span class="math notranslate nohighlight">\(1/a = 0\)</span>) and
+the state transition matrix is computed consistently. The Stumpff functions
+use a power series around zero, where their closed forms cancel
+catastrophically.</p></li>
+</ul>
+</section>
+<section id="performance">
+<h3>Performance<a class="headerlink" href="#performance" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Small fixed-size linear algebra in the Lambert solver, the Lagrangian state
+transition matrix and the <a class="reference internal" href="leg.html#pykep.leg.sims_flanagan" title="pykep.leg.sims_flanagan"><code class="xref py py-class docutils literal notranslate"><span class="pre">sims_flanagan</span></code></a> gradients now uses
+the lightweight <code class="docutils literal notranslate"><span class="pre">kep3/linalg.hpp</span></code> helpers and flat buffers in place of
+xtensor. Kepler’s equation iterations in <a class="reference internal" href="propagation.html#pykep.propagate_lagrangian" title="pykep.propagate_lagrangian"><code class="xref py py-func docutils literal notranslate"><span class="pre">propagate_lagrangian()</span></code></a>
+share their trigonometric evaluations.</p></li>
+</ul>
+</section>
+<section id="build-system">
+<h3>Build system<a class="headerlink" href="#build-system" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Python 3.11 is no longer supported: pykep now requires Python ≥ 3.12. The
+PyPI wheels are built against heyoka 7.15.0, which only ships wheels for
+Python ≥ 3.12.</p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h3>Bug fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Fixed the gradient of <a class="reference internal" href="trajopt.html#pykep.trajopt.pontryagin_cartesian_time" title="pykep.trajopt.pontryagin_cartesian_time"><code class="xref py py-class docutils literal notranslate"><span class="pre">pontryagin_cartesian_time</span></code></a> and
+<a class="reference internal" href="trajopt.html#pykep.trajopt.pontryagin_equinoctial_time" title="pykep.trajopt.pontryagin_equinoctial_time"><code class="xref py py-class docutils literal notranslate"><span class="pre">pontryagin_equinoctial_time</span></code></a>: the time-of-flight
+derivative of the mass-costate constraint used the wrong component of the
+dynamics, the Cartesian version passed an incomplete parameter vector to the
+dynamics, and the equinoctial version referenced a non-existent attribute
+when <code class="docutils literal notranslate"><span class="pre">n_rev</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>.</p></li>
+<li><p>Fixed <code class="xref py py-func docutils literal notranslate"><span class="pre">mim_from_hop()</span></code>, whose single shooting is now solved
+via <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root.html#scipy.optimize.root" title="(in SciPy v1.18.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.root()</span></code></a> with a Jacobian from the variational
+equations.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">talphas</span></code> setter of <code class="xref py py-class docutils literal notranslate"><span class="pre">sims_flanagan_alpha</span></code> now checks
+that the size of its argument matches the number of segments. Previously a
+wrongly sized vector was silently accepted.</p></li>
+<li><p>User-defined Python planets implementing <code class="docutils literal notranslate"><span class="pre">eph_v</span></code> or <code class="docutils literal notranslate"><span class="pre">acc_v</span></code> and returning
+a wrongly sized result now raise a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a> instead of producing
+an inconsistent array.</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_py</span></code> now raises a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a> if <code class="docutils literal notranslate"><span class="pre">cut</span></code> is
+outside the <span class="math notranslate nohighlight">\([0, 1]\)</span> interval.</p></li>
+<li><p>Fixed <code class="docutils literal notranslate"><span class="pre">get_name</span></code> of <a class="reference internal" href="udpla.html#pykep.udpla.de440s" title="pykep.udpla.de440s"><code class="xref py py-class docutils literal notranslate"><span class="pre">de440s</span></code></a> failing when the body is
+not given as a string.</p></li>
+</ul>
+</section>
+</section>
+<section id="changelog-3-1-0">
+<span id="id3"></span><h2>3.1.0 (09-11-2026)<a class="headerlink" href="#changelog-3-1-0" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>Features<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added generic zero-order-hold multiple-shooting trajectory legs, available as
 <a class="reference internal" href="leg.html#pykep.leg.zoh_ms" title="pykep.leg.zoh_ms"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms</span></code></a> in C++ and <code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_py</span></code> in pure
@@ -517,8 +593,8 @@ segment independently in the forward or backward direction, and expose
 segment defects for enforcing trajectory continuity.</p></li>
 </ul>
 </section>
-<section id="build-system">
-<h3>Build system<a class="headerlink" href="#build-system" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>Build system<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added CMake option <code class="docutils literal notranslate"><span class="pre">kep3_BUILD_CPP_LIBRARY</span></code> (default <code class="docutils literal notranslate"><span class="pre">ON</span></code>). When set to
 <code class="docutils literal notranslate"><span class="pre">OFF</span></code>, the C++ library is not built from source and CMake will instead
@@ -528,8 +604,8 @@ possible to build only the Python bindings, tests, or benchmarks against an
 already-installed <code class="docutils literal notranslate"><span class="pre">kep3</span></code>.</p></li>
 </ul>
 </section>
-<section id="bug-fixes">
-<h3>Bug fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>Bug fixes<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Fixed <a class="reference internal" href="approximations.html#pykep.utils.knn" title="pykep.utils.knn"><code class="xref py py-class docutils literal notranslate"><span class="pre">knn</span></code></a> nearest-neighbour queries. The KD-tree results
 are now normalised to arrays before unreachable entries are dropped, so a
@@ -558,7 +634,7 @@ seconds, and the conversion was missing).</p></li>
 </section>
 </section>
 <section id="changelog-3-0-0">
-<span id="id3"></span><h2>3.0.0 (23-05-2026)<a class="headerlink" href="#changelog-3-0-0" title="Link to this heading">#</a></h2>
+<span id="id7"></span><h2>3.0.0 (23-05-2026)<a class="headerlink" href="#changelog-3-0-0" title="Link to this heading">#</a></h2>
 <p>pykep 3 is a complete reimagination of the library: a new C++23 core, a clean
 pybind11 Python interface, type-erased <em>user-defined</em> abstractions (<code class="docutils literal notranslate"><span class="pre">udpla</span></code>,
 <code class="docutils literal notranslate"><span class="pre">udp</span></code>, <code class="docutils literal notranslate"><span class="pre">uda</span></code>), native integration with pagmo and heyoka, and an expanded
@@ -613,10 +689,17 @@ set of low-thrust transcriptions and benchmark problems.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-3-1-0">3.1.0 (09-11-2026)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-3-2-0">3.2.0 (31-12-2026)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#features">Features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#performance">Performance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-system">Build system</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug fixes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-3-1-0">3.1.0 (09-11-2026)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Build system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Bug fixes</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-3-0-0">3.0.0 (23-05-2026)</a></li>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Trajectory Optimization &#8212; pykep 3.1.0 documentation</title>
+    <title>Trajectory Optimization &#8212; pykep 3.2.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=969bf561"></script>
+    <script src="_static/documentation_options.js?v=4884ad14"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
@@ -183,8 +183,8 @@
       
     
     
-    <img src="_static/pykep_logo.png" class="logo__image only-light" alt="pykep 3.1.0 documentation - Home"/>
-    <img src="_static/pykep_logo.png" class="logo__image only-dark pst-js-only" alt="pykep 3.1.0 documentation - Home"/>
+    <img src="_static/pykep_logo.png" class="logo__image only-light" alt="pykep 3.2.0 documentation - Home"/>
+    <img src="_static/pykep_logo.png" class="logo__image only-dark pst-js-only" alt="pykep 3.2.0 documentation - Home"/>
   
   
 </a></div>
@@ -521,6 +521,30 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_point2point"><code class="docutils literal notranslate"><span class="pre">zoh_ss_point2point</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_point2point.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ss_point2point.plot()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_point2point.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ss_point2point.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_pl2pl"><code class="docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_pl2pl.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ss_pl2pl.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_point2point"><code class="docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_point2point.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ms_point2point.plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_point2point.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ms_point2point.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_pl2pl"><code class="docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_pl2pl.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ms_pl2pl.plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_pl2pl.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ms_pl2pl.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_point2point"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_point2point.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point.plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_point2point.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_pl2pl"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_pl2pl.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl.plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_pl2pl.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl.pretty()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1156,6 +1180,437 @@ users can visually inspect where and how the trajectory integration breaks.</p>
 
 </dd></dl>
 
+<hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ss_pl2pl">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.</span></span><span class="sig-name descname"><span class="pre">zoh_ss_pl2pl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t0_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vinf_dep_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vinf_arr_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inequalities_for_tc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_bounds_softmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_pk.AU</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_pk.EARTH_VELOCITY</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ss_pl2pl" title="Link to this definition">#</a></dt>
+<dd><p>Represents the time optimal Solar Sail transfer between two planets using Zero Order Hold (direct) trajectory legs.</p>
+<p>This class mirrors <cite>zoh_pl2pl</cite> but for Solar Sail dynamics. It works
+internally using <a class="reference internal" href="leg.html#pykep.leg.zoh" title="pykep.leg.zoh"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh</span></code></a> with <code class="docutils literal notranslate"><span class="pre">dim_dynamics=6</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dim_controls=2</span></code> and manipulates the departure epoch, the transfer
+time (tof) and the sail clock and cone angles (controls) so as to link
+two ephemeris-provided planetary states with a Solar Sail trajectory.</p>
+<p>The decision vector follows the planet-to-planet layout:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">t0_fractional</span><span class="p">,</span> <span class="n">vinf_dep</span><span class="p">,</span> <span class="n">idep_x</span><span class="p">,</span> <span class="n">idep_y</span><span class="p">,</span> <span class="n">idep_z</span><span class="p">,</span>
+     <span class="n">vinf_arr</span><span class="p">,</span> <span class="n">iarr_x</span><span class="p">,</span> <span class="n">iarr_y</span><span class="p">,</span> <span class="n">iarr_z</span><span class="p">]</span> <span class="o">+</span> <span class="n">controls</span> <span class="o">+</span> <span class="p">[</span><span class="n">tof</span><span class="p">]</span> <span class="p">(</span><span class="o">+</span> <span class="p">[</span><span class="n">weights</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>where:
+- <code class="docutils literal notranslate"><span class="pre">t0_fractional</span></code>: non-dimensional departure time offset in integrator time units (<code class="docutils literal notranslate"><span class="pre">TIME</span></code>); maps to MJD2000 via <code class="docutils literal notranslate"><span class="pre">t0</span> <span class="pre">=</span> <span class="pre">t0_bounds[0]</span> <span class="pre">+</span> <span class="pre">x[0]</span> <span class="pre">*</span> <span class="pre">TIME</span> <span class="pre">*</span> <span class="pre">SEC2DAY</span></code>
+- <code class="docutils literal notranslate"><span class="pre">vinf_dep</span></code>, <code class="docutils literal notranslate"><span class="pre">vinf_arr</span></code>: excess velocity magnitudes (non-dimensional, scaled by <code class="docutils literal notranslate"><span class="pre">V</span></code>)
+- <code class="docutils literal notranslate"><span class="pre">idep</span></code>, <code class="docutils literal notranslate"><span class="pre">iarr</span></code>: unit direction vectors of the excess velocities
+- <code class="docutils literal notranslate"><span class="pre">controls</span></code>: <code class="docutils literal notranslate"><span class="pre">[alpha,</span> <span class="pre">beta]</span> <span class="pre">*</span> <span class="pre">nseg</span></code> sail cone/clock angles per segment
+- <code class="docutils literal notranslate"><span class="pre">tof</span></code>: non-dimensional time of flight (scaled by <code class="docutils literal notranslate"><span class="pre">TIME</span></code>)</p>
+<p>Initializes a planet-to-planet ZOH solar-sail transfer problem with bounded departure and arrival excess velocities.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt><em>pls</em> (<a class="reference internal" href="planet.html#pykep.planet" title="pykep.planet"><code class="xref py py-class docutils literal notranslate"><span class="pre">planet</span></code></a>): Departure planet or ephemeris provider.</dt><dd><p>It must implement, if gradients are requested,
+<code class="docutils literal notranslate"><span class="pre">acc(t_mjd2000)</span></code>. The returned position, velocity and acceleration
+units must be consistent with <code class="docutils literal notranslate"><span class="pre">L</span></code> and <code class="docutils literal notranslate"><span class="pre">V</span></code>. Defaults to JPL low-precision Earth.</p>
+</dd>
+<dt><em>plf</em> (<a class="reference internal" href="planet.html#pykep.planet" title="pykep.planet"><code class="xref py py-class docutils literal notranslate"><span class="pre">planet</span></code></a>): Arrival planet or ephemeris provider.</dt><dd><p>It follows the same contract as <code class="docutils literal notranslate"><span class="pre">pls</span></code>. Defaults to JPL low-precision Mars.</p>
+</dd>
+<dt><em>t0_bounds</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Lower and upper bounds for the departure epoch,</dt><dd><p>expressed in MJD2000 days. Defaults to <code class="docutils literal notranslate"><span class="pre">[6700.0,</span> <span class="pre">6800.0]</span></code>.</p>
+</dd>
+<dt><em>tof_bounds</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Bounds for the time of flight in integrator time units.</dt><dd><p>Defaults to <code class="docutils literal notranslate"><span class="pre">[3.4,</span> <span class="pre">8.6]</span></code>.</p>
+</dd>
+<dt><em>vinf_dep_bounds</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Bounds for the magnitude of the departure excess</dt><dd><p>velocity in integrator velocity units. Defaults to <code class="docutils literal notranslate"><span class="pre">[0.0,</span> <span class="pre">0.2]</span></code>.</p>
+</dd>
+<dt><em>vinf_arr_bounds</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Bounds for the magnitude of the arrival excess</dt><dd><p>velocity in integrator velocity units. Defaults to <code class="docutils literal notranslate"><span class="pre">[0.0,</span> <span class="pre">0.2]</span></code>.</p>
+</dd>
+<dt><em>nseg</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>): Number of constant-control segments used by the ZOH transcription.</dt><dd><p>Defaults to 10.</p>
+</dd>
+<dt><em>cut</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>): Cut parameter passed to <a class="reference internal" href="leg.html#pykep.leg.zoh" title="pykep.leg.zoh"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh</span></code></a>.</dt><dd><p>It defines the internal forward/backward split used by the transcription.
+Defaults to 0.6.</p>
+</dd>
+</dl>
+<p><em>tas</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>): <cite>(ta, ta_var)</cite> Taylor-adaptive integrators for solar sail dynamics</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>ta</cite>: Nominal dynamics (state dim 6, pars ≥ 2)</p></li>
+<li><p><cite>ta_var</cite>: Variational dynamics (state dim 54, same pars). When None, no gradients will be used.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt><em>inequalities_for_tc</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>): If True, direction-normalization constraints</dt><dd><p>are exposed as inequalities; otherwise as equalities.</p>
+</dd>
+<dt><em>time_encoding</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>): Time-grid encoding scheme.</dt><dd><p><code class="docutils literal notranslate"><span class="pre">'uniform'</span></code> uses equally spaced segment boundaries over the total time of flight.
+<code class="docutils literal notranslate"><span class="pre">'softmax'</span></code> adds <code class="docutils literal notranslate"><span class="pre">nseg</span></code> weights to the decision vector and maps them to positive
+segment durations summing to the total time of flight. Defaults to <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.</p>
+</dd>
+<dt><em>w_bounds_softmax</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Lower and upper bounds for the softmax weights.</dt><dd><p>These bounds are used only when <code class="docutils literal notranslate"><span class="pre">time_encoding='softmax'</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">[-1.0,</span> <span class="pre">1.0]</span></code>.</p>
+</dd>
+<dt><em>max_steps</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <code class="docutils literal notranslate"><span class="pre">None</span></code>): Maximum number of internal integrator steps</dt><dd><p>allowed by <a class="reference internal" href="leg.html#pykep.leg.zoh" title="pykep.leg.zoh"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh</span></code></a>. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the integrator default is used.</p>
+</dd>
+</dl>
+<p><em>L</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>): Length scale used to map ephemeris positions to integrator units.</p>
+<p><em>V</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>): Velocity scale used to map ephemeris velocities to integrator units.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ss_pl2pl.pretty">
+<span class="sig-name descname"><span class="pre">pretty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ss_pl2pl.pretty" title="Link to this definition">#</a></dt>
+<dd><p>Prints a detailed representation of the solar-sail planet-to-planet ZOH problem.</p>
+</dd></dl>
+
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_point2point">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.</span></span><span class="sig-name descname"><span class="pre">zoh_ms_point2point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statef</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_thrust</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.22</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mf_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(_pk.ta.get_zoh_kep(1e-10),</span> <span class="pre">None)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_bounds_softmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inequalities_for_tc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state2cart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interior_mass_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_point2point" title="Link to this definition">#</a></dt>
+<dd><p>Represents the optimal low-thrust transfer between two fixed states using multiple shooting.</p>
+<p>This problem uses <a class="reference internal" href="leg.html#pykep.leg.zoh_ms" title="pykep.leg.zoh_ms"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms</span></code></a> to connect the fixed endpoints with a low-thrust
+trajectory and optimizes final mass, controls, time of flight, and the interior shooting nodes.</p>
+<p>The decision vector is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">mf</span><span class="p">]</span> <span class="o">+</span> <span class="n">controls</span> <span class="o">+</span> <span class="p">[</span><span class="n">tof</span><span class="p">]</span> <span class="p">(</span><span class="o">+</span> <span class="p">[</span><span class="n">weights</span><span class="p">])</span> <span class="o">+</span> <span class="n">nodes</span>
+</pre></div>
+</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mf</span></code> is the final spacecraft mass.</p></li>
+<li><p>Each control is <code class="docutils literal notranslate"><span class="pre">[throttle,</span> <span class="pre">ix,</span> <span class="pre">iy,</span> <span class="pre">iz]</span></code>; throttle is scaled by <code class="docutils literal notranslate"><span class="pre">max_thrust</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">weights</span></code> are present only for softmax time encoding.</p></li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">nodes</span></code> are a flat tail of consecutive seven-component interior states, including mass,</dt><dd><p>in chronological order.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>The objective maximizes final mass. Segment defects are equalities, and control-direction
+constraints may be equalities or inequalities as in <a class="reference internal" href="#pykep.trajopt.zoh_point2point" title="pykep.trajopt.zoh_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_point2point</span></code></a>.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt>states (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Initial six-component dynamics state.</dt><dd><p>Default is <code class="docutils literal notranslate"><span class="pre">[1.2,</span> <span class="pre">0,</span> <span class="pre">-0.01,</span> <span class="pre">0.01,</span> <span class="pre">1,</span> <span class="pre">-0.01]</span></code>.</p>
+</dd>
+<dt>statef (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Final six-component dynamics state.</dt><dd><p>Default is <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0.01,</span> <span class="pre">1.1,</span> <span class="pre">0]</span></code>.</p>
+</dd>
+</dl>
+<p>ms (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Initial mass. Default is 1.
+max_thrust (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Maximum thrust. Default is 0.22.
+tof_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Time-of-flight bounds. Default is</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">[3.4,</span> <span class="pre">8.6]</span></code>.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>mf_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Final-mass bounds. Default is</dt><dd><p><code class="docutils literal notranslate"><span class="pre">[0.2,</span> <span class="pre">1]</span></code>.</p>
+</dd>
+</dl>
+<p>nseg (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of segments. Default is 10.
+cut (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Fraction of segments propagated forward.</p>
+<blockquote>
+<div><p>Default is 0.6.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>tas (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Nominal and variational integrators.</dt><dd><p>A variational integrator is needed for gradients.</p>
+</dd>
+<dt>time_encoding (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code> or <code class="docutils literal notranslate"><span class="pre">'softmax'</span></code>.</dt><dd><p>Default is <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.</p>
+</dd>
+<dt>w_bounds_softmax (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Softmax weight bounds.</dt><dd><p>Default is <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code>.</p>
+</dd>
+<dt>inequalities_for_tc (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Use direction-norm</dt><dd><p>inequalities instead of equalities. Default is False.</p>
+</dd>
+<dt>max_steps (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Maximum integration steps per segment.</dt><dd><p>Default is None.</p>
+</dd>
+<dt>state2cart (<code class="xref py py-class docutils literal notranslate"><span class="pre">callable</span></code>, optional): Convert a six-component</dt><dd><p>dynamics state to Cartesian position and velocity for plotting.</p>
+</dd>
+<dt>state_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Lower and upper bounds for the</dt><dd><p>six non-mass components of every interior node, in integrator units.
+Default is <code class="docutils literal notranslate"><span class="pre">([-10]</span> <span class="pre">*</span> <span class="pre">6,</span> <span class="pre">[10]</span> <span class="pre">*</span> <span class="pre">6)</span></code>; choose bounds appropriate for
+the dynamics.</p>
+</dd>
+<dt>interior_mass_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Positive lower and upper</dt><dd><p>mass bounds for every interior node, in integrator units. Default is
+<code class="docutils literal notranslate"><span class="pre">(0.1</span> <span class="pre">*</span> <span class="pre">ms,</span> <span class="pre">4.0</span> <span class="pre">*</span> <span class="pre">ms)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_point2point.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark_segments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark_mismatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orbit_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_point2point.plot" title="Link to this definition">#</a></dt>
+<dd><p>Plot the propagated segments and optionally their boundary orbits.</p>
+<dl>
+<dt>Args:</dt><dd><p>x (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Multiple-shooting decision vector.
+ax (<a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a>, optional): Three-dimensional axes.
+N (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of samples per segment. Default is 30.
+mark_segments (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Mark segment starts. Default is True.
+mark_mismatch (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Mark propagated defect endpoints.</p>
+<blockquote>
+<div><p>Default is True.</p>
+</div></blockquote>
+<p>orbit_color (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): Color of the ballistic boundary orbits.
+tof (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Boundary-orbit duration; defaults to the</p>
+<blockquote>
+<div><p>decision vector’s time of flight.</p>
+</div></blockquote>
+<p><a href="#id7"><span class="problematic" id="id8">**</span></a>kwargs: Additional arguments for the segment markers.</p>
+</dd>
+<dt>Returns:</dt><dd><p><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a>: The trajectory axes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_point2point.pretty">
+<span class="sig-name descname"><span class="pre">pretty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_point2point.pretty" title="Link to this definition">#</a></dt>
+<dd><p>Print the multiple-shooting leg corresponding to a decision vector.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>x (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Multiple-shooting decision vector.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_pl2pl">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.</span></span><span class="sig-name descname"><span class="pre">zoh_ms_pl2pl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_thrust</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.22</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t0_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mf_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vinf_dep_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vinf_arr_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cart2state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state2cart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inequalities_for_tc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_bounds_softmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nrevs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_pk.AU</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_pk.EARTH_VELOCITY</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interior_mass_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_pl2pl" title="Link to this definition">#</a></dt>
+<dd><p>Represents the optimal low-thrust transfer between two planets using multiple shooting.</p>
+<p>This problem uses <a class="reference internal" href="leg.html#pykep.leg.zoh_ms" title="pykep.leg.zoh_ms"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms</span></code></a> to connect planet ephemerides with a low-thrust
+trajectory. It optimizes departure epoch, final mass, boundary excess velocities, controls,
+time of flight, and the interior states at each shooting node.</p>
+<p>The decision vector is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">t0_frac</span><span class="p">,</span> <span class="n">mf</span><span class="p">,</span> <span class="n">vinf_dep</span><span class="p">,</span> <span class="n">idep_x</span><span class="p">,</span> <span class="n">idep_y</span><span class="p">,</span> <span class="n">idep_z</span><span class="p">,</span>
+     <span class="n">vinf_arr</span><span class="p">,</span> <span class="n">iarr_x</span><span class="p">,</span> <span class="n">iarr_y</span><span class="p">,</span> <span class="n">iarr_z</span><span class="p">]</span> <span class="o">+</span> <span class="n">controls</span> <span class="o">+</span> <span class="p">[</span><span class="n">tof</span><span class="p">]</span> <span class="p">(</span><span class="o">+</span> <span class="p">[</span><span class="n">weights</span><span class="p">])</span> <span class="o">+</span> <span class="n">nodes</span>
+</pre></div>
+</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">t0_frac</span></code> is the fractional departure epoch in integrator time units.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mf</span></code> is the final spacecraft mass.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vinf_dep</span></code> and <code class="docutils literal notranslate"><span class="pre">vinf_arr</span></code> are the magnitudes of the boundary excess velocities;
+<code class="docutils literal notranslate"><span class="pre">idep</span></code> and <code class="docutils literal notranslate"><span class="pre">iarr</span></code> are their direction vectors.</p></li>
+<li><p>Each control is <code class="docutils literal notranslate"><span class="pre">[throttle,</span> <span class="pre">ix,</span> <span class="pre">iy,</span> <span class="pre">iz]</span></code>; throttle is scaled by <code class="docutils literal notranslate"><span class="pre">max_thrust</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">weights</span></code> are present only for softmax time encoding.</p></li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">nodes</span></code> are a flat tail of consecutive seven-component interior states, including mass,</dt><dd><p>in chronological order.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>The objective maximizes final mass. Segment defects are equalities; throttle and boundary
+direction constraints may be formulated as equalities or inequalities.</p>
+<p>Initialize a planet-to-planet multiple-shooting problem.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>pls (<a class="reference internal" href="planet.html#pykep.planet" title="pykep.planet"><code class="xref py py-class docutils literal notranslate"><span class="pre">planet</span></code></a>, optional): Departure ephemeris provider.
+plf (<a class="reference internal" href="planet.html#pykep.planet" title="pykep.planet"><code class="xref py py-class docutils literal notranslate"><span class="pre">planet</span></code></a>, optional): Arrival ephemeris provider.
+ms (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Initial spacecraft mass in dynamics units. Default is 1.
+max_thrust (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Maximum thrust in dynamics units. Default is 0.22.
+t0_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Departure epoch bounds in MJD2000 days. Default is <code class="docutils literal notranslate"><span class="pre">[6700,</span> <span class="pre">6800]</span></code>.
+tof_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Time-of-flight bounds in integrator units. Default is <code class="docutils literal notranslate"><span class="pre">[3.4,</span> <span class="pre">8.6]</span></code>.
+mf_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Final mass bounds. Default is <code class="docutils literal notranslate"><span class="pre">[0.2,</span> <span class="pre">1]</span></code>.
+vinf_dep_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Departure excess-speed bounds in integrator units. Default is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0.2]</span></code>.
+vinf_arr_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Arrival excess-speed bounds in integrator units. Default is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0.2]</span></code>.
+nseg (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of shooting segments. Default is 10.
+cut (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Forward/backward segment split passed to <a class="reference internal" href="leg.html#pykep.leg.zoh_ms" title="pykep.leg.zoh_ms"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms</span></code></a>. Default is 0.6.
+tas (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Nominal and variational Taylor integrators. Default uses Kepler dynamics without gradients.
+cart2state (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): State transform and its Jacobian, as in <a class="reference internal" href="#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a>.
+state2cart (<code class="xref py py-class docutils literal notranslate"><span class="pre">callable</span></code>, optional): Convert a dynamics state to Cartesian coordinates for plotting.
+inequalities_for_tc (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Use inequalities for throttle and boundary direction norms. Default is False.
+time_encoding (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code> or <code class="docutils literal notranslate"><span class="pre">'softmax'</span></code> segment durations. Default is <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.
+w_bounds_softmax (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Softmax weight bounds. Default is <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code>.
+max_steps (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Maximum integrator steps per segment. Default is None.
+nrevs (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Additional revolutions for mean-longitude state representations. Default is None.
+L (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Ephemeris length scale. Default is <code class="xref py py-data docutils literal notranslate"><span class="pre">AU</span></code>.
+V (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Ephemeris velocity scale. Default is <code class="xref py py-data docutils literal notranslate"><span class="pre">EARTH_VELOCITY</span></code>.
+state_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Interior-node state lower and upper bounds. Default is <code class="docutils literal notranslate"><span class="pre">([-100]</span> <span class="pre">*</span> <span class="pre">6,</span> <span class="pre">[100]</span> <span class="pre">*</span> <span class="pre">6)</span></code>.
+interior_mass_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Interior-node mass bounds. Default is <code class="docutils literal notranslate"><span class="pre">(0.1</span> <span class="pre">*</span> <span class="pre">ms,</span> <span class="pre">4</span> <span class="pre">*</span> <span class="pre">ms)</span></code>.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_pl2pl.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark_segments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark_mismatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orbit_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_pl2pl.plot" title="Link to this definition">#</a></dt>
+<dd><p>Plot the propagated multiple-shooting segments and optional boundary orbits.</p>
+<dl>
+<dt>Args:</dt><dd><p>x (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Multiple-shooting decision vector.
+ax (<a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a>, optional): Three-dimensional axes. A new</p>
+<blockquote>
+<div><p>axes is created when omitted.</p>
+</div></blockquote>
+<p>N (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Samples per segment. Default is 30.
+mark_segments (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Mark segment starts. Default is True.
+mark_mismatch (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Mark propagated segment endpoints.</p>
+<blockquote>
+<div><p>Default is True.</p>
+</div></blockquote>
+<p>orbit_color (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): Plot the boundary ballistic orbits in this color.
+tof (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Duration for boundary-orbit plots; defaults to</p>
+<blockquote>
+<div><p>the decision-vector time of flight.</p>
+</div></blockquote>
+<p><a href="#id9"><span class="problematic" id="id10">**</span></a>kwargs: Additional keyword arguments for segment markers.</p>
+</dd>
+<dt>Returns:</dt><dd><p><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a>: Axes containing the trajectory plot.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_pl2pl.pretty">
+<span class="sig-name descname"><span class="pre">pretty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_pl2pl.pretty" title="Link to this definition">#</a></dt>
+<dd><p>Print the transfer epochs, free velocities, and multiple-shooting leg.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>x (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Multiple-shooting decision vector.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_ss_point2point">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.</span></span><span class="sig-name descname"><span class="pre">zoh_ms_ss_point2point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statef</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(_pk.ta.get_zoh_ss(1e-10),</span> <span class="pre">None)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_bounds_softmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_ss_point2point" title="Link to this definition">#</a></dt>
+<dd><p>Represents a fixed-endpoint solar-sail transfer using multiple shooting.</p>
+<p>The decision vector preserves the <a class="reference internal" href="#pykep.trajopt.zoh_ss_point2point" title="pykep.trajopt.zoh_ss_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_point2point</span></code></a>
+prefix and appends the six-component interior shooting states:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">controls</span> <span class="o">+</span> <span class="p">[</span><span class="n">tof</span><span class="p">]</span> <span class="p">(</span><span class="o">+</span> <span class="p">[</span><span class="n">weights</span><span class="p">])</span> <span class="o">+</span> <span class="n">interior_states</span>
+</pre></div>
+</div>
+<p>Each segment control is <code class="docutils literal notranslate"><span class="pre">[alpha,</span> <span class="pre">beta]</span></code>: sail cone and clock angles in
+the RTN frame. The objective is time of flight and the constraints are the
+six-component defect at each segment boundary.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt>states (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Initial six-component state. Defaults to</dt><dd><p><code class="docutils literal notranslate"><span class="pre">[1.2,</span> <span class="pre">0,</span> <span class="pre">-0.01,</span> <span class="pre">0.01,</span> <span class="pre">1,</span> <span class="pre">-0.01]</span></code>.</p>
+</dd>
+<dt>statef (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Final six-component state. Defaults to</dt><dd><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0.01,</span> <span class="pre">1.1,</span> <span class="pre">0]</span></code>.</p>
+</dd>
+<dt>tof_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Time-of-flight bounds in integrator units.</dt><dd><p>Defaults to <code class="docutils literal notranslate"><span class="pre">[3.4,</span> <span class="pre">8.6]</span></code>.</p>
+</dd>
+</dl>
+<p>nseg (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of shooting segments. Default is 10.
+cut (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Forward/backward split passed to</p>
+<blockquote>
+<div><p><a class="reference internal" href="leg.html#pykep.leg.zoh_ms" title="pykep.leg.zoh_ms"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms</span></code></a>. Default is 0.6.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>tas (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Nominal and variational solar-sail integrators.</dt><dd><p>A variational integrator enables gradients.</p>
+</dd>
+<dt>time_encoding (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code> or <code class="docutils literal notranslate"><span class="pre">'softmax'</span></code> segment</dt><dd><p>durations. Default is <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.</p>
+</dd>
+<dt>w_bounds_softmax (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Softmax-weight bounds. Default is</dt><dd><p><code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code>.</p>
+</dd>
+</dl>
+<p>max_steps (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Maximum integrator steps per segment.
+state_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Lower and upper bounds for each</p>
+<blockquote>
+<div><p>six-component interior state. Default is <code class="docutils literal notranslate"><span class="pre">([-100]</span> <span class="pre">*</span> <span class="pre">6,</span> <span class="pre">[100]</span> <span class="pre">*</span> <span class="pre">6)</span></code>.</p>
+</div></blockquote>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_ss_point2point.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_cartesian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">lambda</span> <span class="pre">state:</span> <span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark_segments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark_mismatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_sail</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sail_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_ss_point2point.plot" title="Link to this definition">#</a></dt>
+<dd><p>Plot the propagated segments and their sail orientations.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>x (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Multiple-shooting decision vector.
+ax (<a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a>, optional): Three-dimensional axes.
+N (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Samples per segment. Default is 30.
+to_cartesian (<code class="xref py py-class docutils literal notranslate"><span class="pre">callable</span></code>, optional): Convert a dynamics state to Cartesian coordinates.
+mark_segments (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Mark segment starts. Default is True.
+mark_mismatch (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Mark propagated segment ends. Default is True.
+plot_sail (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Draw the sail and its normal. Default is True.
+sail_size (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Half-side length of the sail patch.
+<a href="#id11"><span class="problematic" id="id12">**</span></a>kwargs: Additional arguments for segment markers.</p>
+</dd>
+<dt>Returns:</dt><dd><p><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a>: The trajectory axes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_ss_point2point.pretty">
+<span class="sig-name descname"><span class="pre">pretty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_ss_point2point.pretty" title="Link to this definition">#</a></dt>
+<dd><p>Print the multiple-shooting leg corresponding to a decision vector.</p>
+</dd></dl>
+
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_ss_pl2pl">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.</span></span><span class="sig-name descname"><span class="pre">zoh_ms_ss_pl2pl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t0_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vinf_dep_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vinf_arr_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inequalities_for_tc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_bounds_softmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_pk.AU</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_pk.EARTH_VELOCITY</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_ss_pl2pl" title="Link to this definition">#</a></dt>
+<dd><p>Represents a solar-sail planet-to-planet transfer using multiple shooting.</p>
+<p>The decision vector preserves the <a class="reference internal" href="#pykep.trajopt.zoh_ss_pl2pl" title="pykep.trajopt.zoh_ss_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code></a>
+prefix and appends the six-component interior shooting states:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">t0_frac</span><span class="p">,</span> <span class="n">vinf_dep</span><span class="p">,</span> <span class="n">idep_x</span><span class="p">,</span> <span class="n">idep_y</span><span class="p">,</span> <span class="n">idep_z</span><span class="p">,</span>
+     <span class="n">vinf_arr</span><span class="p">,</span> <span class="n">iarr_x</span><span class="p">,</span> <span class="n">iarr_y</span><span class="p">,</span> <span class="n">iarr_z</span><span class="p">]</span> <span class="o">+</span> <span class="n">controls</span> <span class="o">+</span> <span class="p">[</span><span class="n">tof</span><span class="p">]</span> <span class="p">(</span><span class="o">+</span> <span class="p">[</span><span class="n">weights</span><span class="p">])</span> <span class="o">+</span> <span class="n">nodes</span>
+</pre></div>
+</div>
+<p>Each segment control is <code class="docutils literal notranslate"><span class="pre">[alpha,</span> <span class="pre">beta]</span></code>: sail cone and clock angles in
+the RTN frame. The objective is time of flight; segment defects and the
+boundary excess-velocity direction constraints complete the NLP.</p>
+<p>Initialize a planet-to-planet solar-sail multiple-shooting problem.</p>
+<dl>
+<dt>Args:</dt><dd><p>pls (<a class="reference internal" href="planet.html#pykep.planet" title="pykep.planet"><code class="xref py py-class docutils literal notranslate"><span class="pre">planet</span></code></a>, optional): Departure ephemeris provider.
+plf (<a class="reference internal" href="planet.html#pykep.planet" title="pykep.planet"><code class="xref py py-class docutils literal notranslate"><span class="pre">planet</span></code></a>, optional): Arrival ephemeris provider.
+t0_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Departure epoch bounds in MJD2000 days.</p>
+<blockquote>
+<div><p>Default is <code class="docutils literal notranslate"><span class="pre">[6700,</span> <span class="pre">6800]</span></code>.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>tof_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Time-of-flight bounds in integrator units.</dt><dd><p>Default is <code class="docutils literal notranslate"><span class="pre">[3.4,</span> <span class="pre">8.6]</span></code>.</p>
+</dd>
+<dt>vinf_dep_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Departure excess-speed bounds in</dt><dd><p>integrator velocity units. Default is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0.2]</span></code>.</p>
+</dd>
+<dt>vinf_arr_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Arrival excess-speed bounds in</dt><dd><p>integrator velocity units. Default is <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0.2]</span></code>.</p>
+</dd>
+</dl>
+<p>nseg (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of shooting segments. Default is 10.
+cut (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Forward/backward split passed to</p>
+<blockquote>
+<div><p><a class="reference internal" href="leg.html#pykep.leg.zoh_ms" title="pykep.leg.zoh_ms"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms</span></code></a>. Default is 0.6.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>tas (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Nominal and variational solar-sail integrators.</dt><dd><p>Default uses solar-sail dynamics without gradients.</p>
+</dd>
+<dt>inequalities_for_tc (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Form direction-norm constraints</dt><dd><p>as inequalities instead of equalities. Default is False.</p>
+</dd>
+<dt>time_encoding (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code> or <code class="docutils literal notranslate"><span class="pre">'softmax'</span></code> segment</dt><dd><p>durations. Default is <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.</p>
+</dd>
+<dt>w_bounds_softmax (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>, optional): Bounds for softmax weights.</dt><dd><p>Default is <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code>.</p>
+</dd>
+</dl>
+<p>max_steps (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Maximum integrator steps per segment.
+L (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Ephemeris length scale. Default is <code class="xref py py-data docutils literal notranslate"><span class="pre">AU</span></code>.
+V (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Ephemeris velocity scale. Default is</p>
+<blockquote>
+<div><p><code class="xref py py-data docutils literal notranslate"><span class="pre">EARTH_VELOCITY</span></code>.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>state_bounds (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, optional): Lower and upper bounds for each</dt><dd><p>six-component interior state. Default is <code class="docutils literal notranslate"><span class="pre">([-100]</span> <span class="pre">*</span> <span class="pre">6,</span> <span class="pre">[100]</span> <span class="pre">*</span> <span class="pre">6)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_ss_pl2pl.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark_segments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mark_mismatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_sail</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sail_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_ss_pl2pl.plot" title="Link to this definition">#</a></dt>
+<dd><p>Plot the propagated segments and their sail orientations.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>x (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>): Multiple-shooting decision vector.
+ax (<a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a>, optional): Three-dimensional axes.
+N (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Samples per segment. Default is 30.
+mark_segments (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Mark segment starts. Default is True.
+mark_mismatch (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Mark propagated segment ends. Default is True.
+plot_sail (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Draw the sail and its normal. Default is True.
+sail_size (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Half-side length of the sail patch.
+<a href="#id13"><span class="problematic" id="id14">**</span></a>kwargs: Additional arguments for segment markers.</p>
+</dd>
+<dt>Returns:</dt><dd><p><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></a>: The trajectory axes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pykep.trajopt.zoh_ms_ss_pl2pl.pretty">
+<span class="sig-name descname"><span class="pre">pretty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.zoh_ms_ss_pl2pl.pretty" title="Link to this definition">#</a></dt>
+<dd><p>Print transfer epochs and the multiple-shooting leg.</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 <section id="indirect">
@@ -1421,8 +1876,8 @@ of the trajectory encoded in the decision vector x.</p>
 <section id="evolutionary-encodings">
 <h1>Evolutionary Encodings<a class="headerlink" href="#evolutionary-encodings" title="Link to this heading">#</a></h1>
 <p>Some type of interplanetary trajectories can be <em>evolved</em>: shocking?.
-This AI approach to trajectory design resulted in two silver (<span class="bibtex-citation" id="id7">[<a class="reference internal" href="bibliography.html#id10" title="Richard J Terrile, Hrand Aghazarian, Michael I Ferguson, Wolfgang Fink, Terrance L Huntsberger, Didier Keymeulen, Gerhard Klimeck, Mark A Kordon, Seungwon Lee, and Paul von Allmen. Evolutionary computation technologies for the automated design of space systems. 2005 NASA/DoD Conference on Evolvable Hardware (EH'05), pages 131–138, 2005.">TAF+05</a>]</span>, <span class="bibtex-citation" id="id8">[<a class="reference internal" href="bibliography.html#id11" title="Anastassios Petropoulos, Daniel Grebow, Drew Jones, Gregory Lantoine, Austin Nicholas, Javier Roa, Juan Senent, Jeffrey Stuart, Nitin Arora, Thomas Pavlak, and others. GTOC9: Methods and results from the Jet Propulsion Laboratory team. Acta Futura, 11:25–35, 2018.">PGJ+18</a>]</span>)
-and one gold (<span class="bibtex-citation" id="id9">[<a class="reference internal" href="bibliography.html#id12" title="Dario Izzo, Luis F Simoes, Marcus Martens, Guido CHE de Croon, Aurelie Heritier, and Chit Hong Yam. Search for a grand tour of the jupiter galilean moons. Proceedings of the 15th annual conference on Genetic and evolutionary computation, pages 1301–1308, 2013.">ISM+13</a>]</span>)
+This AI approach to trajectory design resulted in two silver (<span class="bibtex-citation" id="id15">[<a class="reference internal" href="bibliography.html#id10" title="Richard J Terrile, Hrand Aghazarian, Michael I Ferguson, Wolfgang Fink, Terrance L Huntsberger, Didier Keymeulen, Gerhard Klimeck, Mark A Kordon, Seungwon Lee, and Paul von Allmen. Evolutionary computation technologies for the automated design of space systems. 2005 NASA/DoD Conference on Evolvable Hardware (EH'05), pages 131–138, 2005.">TAF+05</a>]</span>, <span class="bibtex-citation" id="id16">[<a class="reference internal" href="bibliography.html#id11" title="Anastassios Petropoulos, Daniel Grebow, Drew Jones, Gregory Lantoine, Austin Nicholas, Javier Roa, Juan Senent, Jeffrey Stuart, Nitin Arora, Thomas Pavlak, and others. GTOC9: Methods and results from the Jet Propulsion Laboratory team. Acta Futura, 11:25–35, 2018.">PGJ+18</a>]</span>)
+and one gold (<span class="bibtex-citation" id="id17">[<a class="reference internal" href="bibliography.html#id12" title="Dario Izzo, Luis F Simoes, Marcus Martens, Guido CHE de Croon, Aurelie Heritier, and Chit Hong Yam. Search for a grand tour of the jupiter galilean moons. Proceedings of the 15th annual conference on Genetic and evolutionary computation, pages 1301–1308, 2013.">ISM+13</a>]</span>)
 <a class="reference external" href="https://www.human-competitive.org">Humies award</a>  for human-competitive
 results that were produced by any form of genetic and evolutionary computation.
 In <cite>pykep</cite> we offer some classes that help instantiating these type of transfers
@@ -1902,6 +2357,30 @@ If the inputs are arrays, then a mesh is constructed and the mass is returned on
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_point2point"><code class="docutils literal notranslate"><span class="pre">zoh_ss_point2point</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_point2point.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ss_point2point.plot()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_point2point.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ss_point2point.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_pl2pl"><code class="docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ss_pl2pl.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ss_pl2pl.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_point2point"><code class="docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_point2point.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ms_point2point.plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_point2point.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ms_point2point.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_pl2pl"><code class="docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_pl2pl.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ms_pl2pl.plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_pl2pl.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ms_pl2pl.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_point2point"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_point2point.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point.plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_point2point.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point.pretty()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_pl2pl"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_pl2pl.plot"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl.plot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.zoh_ms_ss_pl2pl.pretty"><code class="docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl.pretty()</span></code></a></li>
 </ul>
 </li>
 </ul>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Trajectory Optimization Gym &#8212; pykep 3.1.0 documentation</title>
+    <title>Trajectory Optimization Gym &#8212; pykep 3.2.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=969bf561"></script>
+    <script src="_static/documentation_options.js?v=4884ad14"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
@@ -183,8 +183,8 @@
       
     
     
-    <img src="_static/pykep_logo.png" class="logo__image only-light" alt="pykep 3.1.0 documentation - Home"/>
-    <img src="_static/pykep_logo.png" class="logo__image only-dark pst-js-only" alt="pykep 3.1.0 documentation - Home"/>
+    <img src="_static/pykep_logo.png" class="logo__image only-light" alt="pykep 3.2.0 documentation - Home"/>
+    <img src="_static/pykep_logo.png" class="logo__image only-dark pst-js-only" alt="pykep 3.2.0 documentation - Home"/>
   
   
 </a></div>
@@ -748,7 +748,7 @@ the selected time encoding. Different choices of <code class="docutils literal n
 <code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
 dimensionality and complexity of the benchmark. The formulation is built on
 <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_point2point" title="pykep.trajopt.zoh_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_point2point</span></code></a> or, with <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code>. The departure and arrival
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_point2point" title="pykep.trajopt.zoh_ms_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code></a>. The departure and arrival
 states are fixed and moving-end effects are not accounted for.</p>
 <p>Construct a two-body TOPS instance from a predefined gym case.</p>
 <dl>
@@ -803,7 +803,7 @@ the selected time encoding. Different choices of <code class="docutils literal n
 <code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
 dimensionality and complexity of the benchmark. The formulation is built on
 <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_point2point" title="pykep.trajopt.zoh_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_point2point</span></code></a> or, with <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code>. The departure and arrival
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_point2point" title="pykep.trajopt.zoh_ms_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code></a>. The departure and arrival
 states are fixed and moving-end effects are not accounted for.</p>
 <p>Construct a two-body MEE TOPS instance from a predefined gym case.</p>
 <dl>
@@ -857,7 +857,7 @@ the selected time encoding. Different choices of <code class="docutils literal n
 dimensionality and complexity of the benchmark. Unlike the non solar-sail
 TOPS instances, this formulation does not include throttle constraints. The
 formulation is built on <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ss_point2point" title="pykep.trajopt.zoh_ss_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_point2point</span></code></a> by
-default, or <code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>.
+default, or <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_ss_point2point" title="pykep.trajopt.zoh_ms_ss_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_ss_point2point</span></code></a> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>.
 The departure and arrival states remain fixed.</p>
 <p>Construct a solar-sailing TOPS instance from a predefined gym case.</p>
 <dl>
@@ -908,7 +908,7 @@ the selected time encoding. Different choices of <code class="docutils literal n
 dimensionality and complexity of the benchmark. In this CR3BP formulation
 throttle constraints are not exposed as separate inequalities. The
 formulation is built on <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_point2point" title="pykep.trajopt.zoh_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_point2point</span></code></a> or, with
-<code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code>. The departure
+<code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_point2point" title="pykep.trajopt.zoh_ms_point2point"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_point2point</span></code></a>. The departure
 and arrival states are fixed and moving-end effects are not
 accounted for.</p>
 <p>Construct a CR3BP TOPS instance from a predefined gym case.</p>
@@ -953,7 +953,7 @@ harder optimization problem because boundary epochs become decision variables an
 two constraints are added to control the relative velocity at both endpoints.</p>
 <p>In terms of base transcriptions, non-solar-sail variants are formulated on
 <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a>, while solar-sail variants use
-<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code>.</p>
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ss_pl2pl" title="pykep.trajopt.zoh_ss_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code></a>.</p>
 <p>Each moving-boundary class uses the same problem names and JSON dataset as its
 fixed-boundary counterpart; the TOPS boundary states are turned into
 <a class="reference internal" href="planet.html#pykep.planet" title="pykep.planet"><code class="xref py py-class docutils literal notranslate"><span class="pre">planet</span></code></a> objects and the departure epoch is allowed to move by
@@ -982,7 +982,7 @@ the selected time encoding. Different choices of <code class="docutils literal n
 <code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
 dimensionality and complexity of the benchmark. The formulation is built on
 <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a> by default, or
-<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the departure and
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_pl2pl" title="pykep.trajopt.zoh_ms_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code></a> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the departure and
 arrival states are moving boundaries and moving-end effects are accounted for.</p>
 <p>Construct a two-body TOPS instance with moving boundaries from a predefined gym case.</p>
 <dl>
@@ -1039,7 +1039,7 @@ the selected time encoding. Different choices of <code class="docutils literal n
 <code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
 dimensionality and complexity of the benchmark. The formulation is built on
 <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a> by default, or
-<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the departure and
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_pl2pl" title="pykep.trajopt.zoh_ms_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code></a> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the departure and
 arrival states are moving boundaries and moving-end effects are accounted for.</p>
 <p>Construct a two-body MEE TOPS instance with moving boundaries from a predefined gym case.</p>
 <dl>
@@ -1092,8 +1092,8 @@ the selected time encoding. Different choices of <code class="docutils literal n
 <code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
 dimensionality and complexity of the benchmark. Unlike the non solar-sail
 TOPS instances, this formulation does not include throttle constraints. The
-formulation is built on <code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code> by default, or
-<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>. Departure and
+formulation is built on <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ss_pl2pl" title="pykep.trajopt.zoh_ss_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code></a> by default, or
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_ss_pl2pl" title="pykep.trajopt.zoh_ms_ss_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl</span></code></a> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>. Departure and
 arrival states are moving boundaries, and moving-end effects are accounted for.</p>
 <p>Construct a solar-sailing TOPS instance with moving boundaries from a predefined gym case.</p>
 <dl>
@@ -1149,7 +1149,7 @@ the selected time encoding. Different choices of <code class="docutils literal n
 dimensionality and complexity of the benchmark. In this CR3BP formulation
 throttle constraints are not exposed as separate inequalities. The
 formulation is built on <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a> by default, or
-<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_ms_pl2pl" title="pykep.trajopt.zoh_ms_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code></a> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the
 departure and arrival states are moving boundaries and moving-end effects are
 accounted for.</p>
 <p>Construct a CR3BP TOPS instance with moving boundaries from a predefined gym case.</p>
