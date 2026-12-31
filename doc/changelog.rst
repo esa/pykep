@@ -3,6 +3,78 @@
 Changelog
 #########
 
+.. _changelog_3_2_0:
+
+3.2.0 (31-12-2026)
+==================
+
+Features
+--------
+
+- Added multiple-shooting versions of the zero-order-hold trajectory
+  optimization problems: :class:`~pykep.trajopt.zoh_ms_point2point`,
+  :class:`~pykep.trajopt.zoh_ms_pl2pl`, :class:`~pykep.trajopt.zoh_ms_ss_point2point`
+  and :class:`~pykep.trajopt.zoh_ms_ss_pl2pl`. They are built on
+  :class:`~pykep.leg.zoh_ms`, add the interior node states to the decision
+  vector and enforce continuity via segment defects.
+
+- The TOPS gym classes accept a new ``ms`` argument (default ``False``)
+  selecting the multiple-shooting transcription. Added the moving-boundary TOPS
+  classes :class:`~pykep.trajopt.gym.tops_twobody_mb`,
+  :class:`~pykep.trajopt.gym.tops_mee_mb`, :class:`~pykep.trajopt.gym.tops_ss_mb`
+  and :class:`~pykep.trajopt.gym.tops_cr3bp_mb`.
+
+- :func:`~pykep.propagate_lagrangian` now handles parabolic and near-parabolic
+  orbits. On arcs that are short with respect to the semi-major axis, Kepler's
+  equation is solved in universal variables (regular at :math:`1/a = 0`) and
+  the state transition matrix is computed consistently. The Stumpff functions
+  use a power series around zero, where their closed forms cancel
+  catastrophically.
+
+Performance
+-----------
+
+- Small fixed-size linear algebra in the Lambert solver, the Lagrangian state
+  transition matrix and the :class:`~pykep.leg.sims_flanagan` gradients now uses
+  the lightweight ``kep3/linalg.hpp`` helpers and flat buffers in place of
+  xtensor. Kepler's equation iterations in :func:`~pykep.propagate_lagrangian`
+  share their trigonometric evaluations.
+
+Build system
+------------
+
+- Python 3.11 is no longer supported: pykep now requires Python ≥ 3.12. The
+  PyPI wheels are built against heyoka 7.15.0, which only ships wheels for
+  Python ≥ 3.12.
+
+Bug fixes
+---------
+
+- Fixed the gradient of :class:`~pykep.trajopt.pontryagin_cartesian_time` and
+  :class:`~pykep.trajopt.pontryagin_equinoctial_time`: the time-of-flight
+  derivative of the mass-costate constraint used the wrong component of the
+  dynamics, the Cartesian version passed an incomplete parameter vector to the
+  dynamics, and the equinoctial version referenced a non-existent attribute
+  when ``n_rev < 0``.
+
+- Fixed :func:`~pykep.trajopt.mim_from_hop`, whose single shooting is now solved
+  via :func:`scipy.optimize.root` with a Jacobian from the variational
+  equations.
+
+- The ``talphas`` setter of :class:`~pykep.leg.sims_flanagan_alpha` now checks
+  that the size of its argument matches the number of segments. Previously a
+  wrongly sized vector was silently accepted.
+
+- User-defined Python planets implementing ``eph_v`` or ``acc_v`` and returning
+  a wrongly sized result now raise a :class:`ValueError` instead of producing
+  an inconsistent array.
+
+- :class:`~pykep.leg.zoh_py` now raises a :class:`ValueError` if ``cut`` is
+  outside the :math:`[0, 1]` interval.
+
+- Fixed ``get_name`` of :class:`~pykep.udpla.de440s` failing when the body is
+  not given as a string.
+
 .. _changelog_3_1_0:
 
 3.1.0 (09-11-2026)
