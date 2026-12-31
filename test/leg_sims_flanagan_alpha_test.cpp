@@ -108,11 +108,18 @@ TEST_CASE("getters_and_setters")
         REQUIRE(sf.get_throttles() == throttles2);
         REQUIRE_THROWS_AS(sf.set_throttles(throttles2.begin(), throttles2.end() - 1), std::logic_error);
 
-        std::vector<double> talphas{1., 2., 3.};
-        std::vector<double> talphas2{1.1, 2.1, 3.1};
+        std::vector<double> talphas{1., 2.};
+        std::vector<double> talphas2{1.1, 2.1};
         sf.set_talphas(talphas);
         REQUIRE(sf.get_talphas() == talphas);
         sf.set_talphas(talphas2.begin(), talphas2.end());
+        REQUIRE(sf.get_talphas() == talphas2);
+        // The talphas must have length nseg (here 2)
+        REQUIRE_THROWS_AS(sf.set_talphas({}), std::logic_error);
+        REQUIRE_THROWS_AS(sf.set_talphas({1.}), std::logic_error);
+        REQUIRE_THROWS_AS(sf.set_talphas({1., 2., 3.}), std::logic_error);
+        REQUIRE_THROWS_AS(sf.set_talphas(talphas2.begin(), talphas2.end() - 1), std::logic_error);
+        REQUIRE_THROWS_AS(sf.set_talphas(talphas2.begin(), talphas2.begin()), std::logic_error);
         REQUIRE(sf.get_talphas() == talphas2);
         REQUIRE_THROWS_AS(sf.set_throttles(talphas2.begin(), talphas2.end() - 1), std::logic_error);
 

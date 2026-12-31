@@ -64,6 +64,15 @@ python_udpla::python_udpla(py::object obj) : m_obj(std::move(obj))
     if (!udpla_eph_v.is_none()) {
         auto ret = py::cast<py::array_t<double>>(udpla_eph_v(mjd2000s));
         auto retval = py::cast<std::vector<double>>(ret.attr("flatten")());
+        // The returned data is later exposed as a (N, 6) array: its size must be consistent.
+        if (retval.size() != mjd2000s.size() * 6u) {
+            pykep::py_throw(PyExc_ValueError,
+                            ("the eph_v() method of the user-defined Python planet '" + pykep::str(m_obj)
+                             + "' of type '" + pykep::str(pykep::type(m_obj)) + "' returned "
+                             + std::to_string(retval.size()) + " values, while " + std::to_string(mjd2000s.size() * 6u)
+                             + " (6 for each of the " + std::to_string(mjd2000s.size()) + " epochs) were expected")
+                                .c_str());
+        }
         return retval;
     } else {
         return kep3::detail::default_eph_vectorization(this, mjd2000s);
@@ -89,6 +98,15 @@ python_udpla::python_udpla(py::object obj) : m_obj(std::move(obj))
     if (!udpla_acc_v.is_none()) {
         auto ret = py::cast<py::array_t<double>>(udpla_acc_v(mjd2000s));
         auto retval = py::cast<std::vector<double>>(ret.attr("flatten")());
+        // The returned data is later exposed as a (N, 3) array: its size must be consistent.
+        if (retval.size() != mjd2000s.size() * 3u) {
+            pykep::py_throw(PyExc_ValueError,
+                            ("the acc_v() method of the user-defined Python planet '" + pykep::str(m_obj)
+                             + "' of type '" + pykep::str(pykep::type(m_obj)) + "' returned "
+                             + std::to_string(retval.size()) + " values, while " + std::to_string(mjd2000s.size() * 3u)
+                             + " (3 for each of the " + std::to_string(mjd2000s.size()) + " epochs) were expected")
+                                .c_str());
+        }
         return retval;
     } else {
         return kep3::detail::default_acc_vectorization(this, mjd2000s);

@@ -38,6 +38,20 @@ def compute_numerical_gradient(sf_leg):
 
 class leg_sims_flanagan_test(_ut.TestCase):
 
+    def test_sims_flanagan_alpha_talphas_setter(self):
+        import pykep as _pk
+
+        # Default leg: 2 segments, hence 2 talphas.
+        leg = _pk.leg.sims_flanagan_alpha()
+        leg.talphas = [0.1, 0.2]
+        self.assertEqual(leg.talphas, [0.1, 0.2])
+        # Sizes not matching the number of segments are refused ...
+        for bad in ([], [0.5], [0.1, 0.2, 0.3]):
+            with self.assertRaises(RuntimeError):
+                leg.talphas = bad
+        # ... and leave the leg untouched.
+        self.assertEqual(leg.talphas, [0.1, 0.2])
+
     def test_sims_flanagan(self):
         import numpy as np
         import pykep as _pk
