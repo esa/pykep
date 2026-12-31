@@ -67,6 +67,31 @@ of the original transcription.
 .. autoclass:: zoh_ss_point2point
     :members: pretty, plot
 
+-------------------------------------------------------
+
+.. autoclass:: zoh_ss_pl2pl
+    :members: pretty, plot
+
+-------------------------------------------------------
+
+.. autoclass:: zoh_ms_point2point
+    :members: pretty, plot
+
+-------------------------------------------------------
+
+.. autoclass:: zoh_ms_pl2pl
+    :members: pretty, plot
+
+-------------------------------------------------------
+
+.. autoclass:: zoh_ms_ss_point2point
+    :members: pretty, plot
+
+-------------------------------------------------------
+
+.. autoclass:: zoh_ms_ss_pl2pl
+    :members: pretty, plot
+
 
 Indirect
 ###########################
