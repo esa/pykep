@@ -160,7 +160,30 @@ class my_udpla_with_optionals:
         return f"{self.T}"
 
 
+class my_udpla_wrong_size_v:
+    def eph(self, ep):
+        return [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]
+
+    def acc(self, ep):
+        return [0.0, 0.0, 0.0]
+
+    def eph_v(self, eps):
+        # Wrong: one value per epoch instead of six
+        return [0.0] * len(eps)
+
+    def acc_v(self, eps):
+        # Wrong: one value per epoch instead of three
+        return [0.0] * len(eps)
+
+
 class planet_test(_ut.TestCase):
+    def test_udpla_vectorized_wrong_size(self):
+        import pykep as _pk
+
+        pla = _pk.planet(my_udpla_wrong_size_v())
+        self.assertRaises(ValueError, pla.eph_v, [0.0] * 10)
+        self.assertRaises(ValueError, pla.acc_v, [0.0] * 10)
+
     def test_planet_construction(self):
         import pykep as _pk
 

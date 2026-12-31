@@ -118,12 +118,14 @@ void sims_flanagan_alpha::set_cut(double cut)
 // Setter for m_talphas
 void sims_flanagan_alpha::set_talphas(const std::vector<double> &talphas)
 {
+    // The talphas must be consistent with the number of segments (defined by the throttles).
+    kep3::leg::_check_talphas(talphas, m_nseg);
     m_talphas = talphas;
 }
 void sims_flanagan_alpha::set_talphas(const std::vector<double>::const_iterator &it1,
     const std::vector<double>::const_iterator &it2)
 {
-    if ( std::distance(it1, it2) <= 0) {
+    if (std::distance(it1, it2) <= 0 || static_cast<size_t>(std::distance(it1, it2)) != m_nseg) {
         throw std::logic_error("The talphas of a sims_flanagan_alpha leg are being set with invalid iterators.");
     }
     m_talphas.resize(static_cast<size_t>(std::distance(it1, it2)));
