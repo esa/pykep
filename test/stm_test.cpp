@@ -227,3 +227,38 @@ TEST_CASE("reynolds_vs_lagrange")
         }
     }
 }
+
+TEST_CASE("propagate_lagrangian(stm) near parabolic")
+{
+    // We test the stm on a parabola and on orbits close to it, on both sides.
+    for (double const dv : {0., 1e-12, -1e-12, 1e-6, -1e-6, 1e-3, -1e-3}) {
+        for (double const tof : {1.2, -1.2, 8.}) {
+            std::array<std::array<double, 3>, 2> const pos_vel0 = {{{1., 0., 0.}, {0.1, 1. + dv, 1.}}};
+            double const mu = 1.005;
+            auto res = kep3::propagate_lagrangian(pos_vel0, tof, mu, true);
+            // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
+            auto computed = res.second.value();
+            // First against central differences ...
+            double const h = 1e-5;
+            for (auto j = 0u; j < 6u; ++j) {
+                auto plus = pos_vel0;
+                auto minus = pos_vel0;
+                plus[j / 3][j % 3] += h;
+                minus[j / 3][j % 3] -= h;
+                auto fp = kep3::propagate_lagrangian(plus, tof, mu).first;
+                auto fm = kep3::propagate_lagrangian(minus, tof, mu).first;
+                for (auto i = 0u; i < 6u; ++i) {
+                    double const expected = (fp[i / 3][i % 3] - fm[i / 3][i % 3]) / (2. * h);
+                    REQUIRE(kep3_tests::floating_point_error(computed[i * 6 + j], expected) < 1e-8);
+                }
+            }
+            // ... then, to a higher precision, against the stm of the way back, which must be its inverse.
+            // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
+            auto back = kep3::propagate_lagrangian(res.first, -tof, mu, true).second.value();
+            auto M = xt::adapt(computed, {6, 6});
+            auto Mb = xt::adapt(back, {6, 6});
+            REQUIRE(xt::linalg::norm(dot(Mb, M) - xt::eye<double>(6))
+                    < 1e-12 * xt::linalg::norm(M) * xt::linalg::norm(Mb));
+        }
+    }
+}
