@@ -518,7 +518,13 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_cr3bp"><code class="docutils literal notranslate"><span class="pre">tops_cr3bp</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-boundaries">Moving Boundaries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-boundaries">Moving Boundaries</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_twobody_mb"><code class="docutils literal notranslate"><span class="pre">tops_twobody_mb</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_mee_mb"><code class="docutils literal notranslate"><span class="pre">tops_mee_mb</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_ss_mb"><code class="docutils literal notranslate"><span class="pre">tops_ss_mb</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_cr3bp_mb"><code class="docutils literal notranslate"><span class="pre">tops_cr3bp_mb</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -948,11 +954,236 @@ two constraints are added to control the relative velocity at both endpoints.</p
 <p>In terms of base transcriptions, non-solar-sail variants are formulated on
 <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a>, while solar-sail variants use
 <code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code>.</p>
+<p>Each moving-boundary class uses the same problem names and JSON dataset as its
+fixed-boundary counterpart; the TOPS boundary states are turned into
+<a class="reference internal" href="planet.html#pykep.planet" title="pykep.planet"><code class="xref py py-class docutils literal notranslate"><span class="pre">planet</span></code></a> objects and the departure epoch is allowed to move by
+one quarter of the departure body period.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.gym.tops_twobody_mb">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.gym.</span></span><span class="sig-name descname"><span class="pre">tops_twobody_mb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prob_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inequalities_for_tc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.gym.tops_twobody_mb" title="Link to this definition">#</a></dt>
+<dd><p>Two-body problems from TOPS (Trajectory Optimisation Problems in Space).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>At the moment, only the fixed-boundary TOPS classes are exposed under
-<code class="xref py py-mod docutils literal notranslate"><span class="pre">pykep.trajopt.gym</span></code>.</p>
+<p>These instances have moving boundaries, as they allow the starting
+epoch to move by 1/4 of the period of the departure planet.</p>
 </div>
+<p>The TOPS benchmark problems, from Trajectory Optimisation Problems in
+Space, are low-thrust trajectory optimization
+problems described in json format. In this specific
+instance the spacecraft dynamics are modeled in Cartesian coordinates under
+two-body motion and. The transcription to a Non Linear Programming priblem (NLP) uses
+a forward-backward shooting scheme, which introduces highly nonlinear
+mismatch constraints, together with throttle constraints on the segment controls.
+By default the transcription uses forward-backward single shooting; <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>
+selects multiple shooting with bounded interior states.</p>
+<p>The control is represented with a zero-order hold over each segment, so the
+resulting NLP size and difficulty depend on the number of segments and on
+the selected time encoding. Different choices of <code class="docutils literal notranslate"><span class="pre">nseg</span></code> and
+<code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
+dimensionality and complexity of the benchmark. The formulation is built on
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a> by default, or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the departure and
+arrival states are moving boundaries and moving-end effects are accounted for.</p>
+<p>Construct a two-body TOPS instance with moving boundaries from a predefined gym case.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt><em>prob_name</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>): Name of the predefined gym problem case from the TOPS database</dt><dd><p>(two-body Cartesian dynamics). Available problem names can be found in the keys of
+<code class="xref py py-data docutils literal notranslate"><span class="pre">tops_twobody_json</span></code>. For example: <code class="docutils literal notranslate"><span class="pre">'P0'</span></code>, <code class="docutils literal notranslate"><span class="pre">'P1'</span></code>, <code class="docutils literal notranslate"><span class="pre">'P2'</span></code>, etc.</p>
+</dd>
+<dt><em>cut</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Cut parameter for the forward/backward split in the ZOH transcription.</dt><dd><p>Defaults to 0.5.</p>
+</dd>
+<dt><em>nseg</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of constant-control segments for the zero-order hold transcription.</dt><dd><p>Each segment contributes to the NLP dimensionality and complexity. Defaults to 10.</p>
+</dd>
+</dl>
+<p><em>time_encoding</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): Time-grid encoding scheme. Options are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>: equally spaced segment boundaries over the total time of flight.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'softmax'</span></code>: variable segment lengths controlled by softmax weights added to the decision vector.</p></li>
+</ul>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.</p>
+</div></blockquote>
+<dl class="simple">
+<dt><em>inequalities_for_tc</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): If True, throttle constraints and</dt><dd><p>boundary relative-velocity direction constraints are formulated as inequalities
+(<code class="docutils literal notranslate"><span class="pre">|i_u|**2</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code>), otherwise as equalities.
+Defaults to True.</p>
+</dd>
+<dt><em>ms</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Use multiple shooting with bounded interior</dt><dd><p>states. Defaults to False.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.gym.tops_mee_mb">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.gym.</span></span><span class="sig-name descname"><span class="pre">tops_mee_mb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prob_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inequalities_for_tc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.gym.tops_mee_mb" title="Link to this definition">#</a></dt>
+<dd><p>Mean equinoctial elements problems from TOPS.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These instances have moving boundaries, as they allow the starting
+epoch to move by 1/4 of the period of the departure planet.</p>
+</div>
+<p>The TOPS benchmark problems, from Trajectory Optimisation Problems in
+Space, are low-thrust trajectory optimization
+problems transcribed into nonlinear programs by a direct method. In this
+instance the spacecraft dynamics are modeled in modified equinoctial
+elements under two-body motion. The transcription uses a forward-backward
+shooting scheme, which introduces highly nonlinear mismatch constraints,
+together with throttle constraints on the segment controls. By default the
+transcription uses forward-backward single shooting; <code class="docutils literal notranslate"><span class="pre">ms=True</span></code> selects
+multiple shooting with bounded interior states.</p>
+<p>The control is represented with a zero-order hold over each segment, so the
+resulting NLP size and difficulty depend on the number of segments and on
+the selected time encoding. Different choices of <code class="docutils literal notranslate"><span class="pre">nseg</span></code> and
+<code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
+dimensionality and complexity of the benchmark. The formulation is built on
+<a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a> by default, or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the departure and
+arrival states are moving boundaries and moving-end effects are accounted for.</p>
+<p>Construct a two-body MEE TOPS instance with moving boundaries from a predefined gym case.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt><em>prob_name</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>): Name of the predefined gym problem case from the TOPS database</dt><dd><p>(two-body dynamics in modified equinoctial elements). Available problem names can be found in the keys of
+<code class="xref py py-data docutils literal notranslate"><span class="pre">tops_mee_json</span></code>. For example: <code class="docutils literal notranslate"><span class="pre">'P0'</span></code>, <code class="docutils literal notranslate"><span class="pre">'P1'</span></code>, <code class="docutils literal notranslate"><span class="pre">'P2'</span></code>, etc.</p>
+</dd>
+<dt><em>cut</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Cut parameter for the forward/backward split in the ZOH transcription.</dt><dd><p>Defaults to 0.5.</p>
+</dd>
+<dt><em>nseg</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of constant-control segments for the zero-order hold transcription.</dt><dd><p>Each segment contributes to the NLP dimensionality and complexity. Defaults to 10.</p>
+</dd>
+</dl>
+<p><em>time_encoding</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): Time-grid encoding scheme. Options are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>: equally spaced segment boundaries over the total time of flight.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'softmax'</span></code>: variable segment lengths controlled by softmax weights added to the decision vector.</p></li>
+</ul>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.</p>
+</div></blockquote>
+<dl class="simple">
+<dt><em>inequalities_for_tc</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): If True, throttle constraints are</dt><dd><p>formulated as inequalities (<code class="docutils literal notranslate"><span class="pre">|i_u|**2</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code>), otherwise as equalities.
+Defaults to True.</p>
+</dd>
+<dt><em>ms</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Use multiple shooting with bounded interior</dt><dd><p>states. Defaults to False.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.gym.tops_ss_mb">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.gym.</span></span><span class="sig-name descname"><span class="pre">tops_ss_mb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prob_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inequalities_for_tc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.gym.tops_ss_mb" title="Link to this definition">#</a></dt>
+<dd><p>Solar sailing problems from TOPS.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These instances have moving boundaries, as they allow the starting
+epoch to move by 1/4 of the period of the departure planet.</p>
+</div>
+<p>The TOPS benchmark problems, from Trajectory Optimisation Problems in
+space, are low-thrust trajectory optimization
+problems transcribed into nonlinear programs by a direct method. In this
+instance the spacecraft is controlled by a solar sail. By default the
+transcription uses forward-backward single shooting; <code class="docutils literal notranslate"><span class="pre">ms=True</span></code> selects
+multiple shooting with bounded interior states.</p>
+<p>The control is represented with a zero-order hold over each segment, so the
+resulting NLP size and difficulty depend on the number of segments and on
+the selected time encoding. Different choices of <code class="docutils literal notranslate"><span class="pre">nseg</span></code> and
+<code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
+dimensionality and complexity of the benchmark. Unlike the non solar-sail
+TOPS instances, this formulation does not include throttle constraints. The
+formulation is built on <code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ss_pl2pl</span></code> by default, or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_ss_pl2pl</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>. Departure and
+arrival states are moving boundaries, and moving-end effects are accounted for.</p>
+<p>Construct a solar-sailing TOPS instance with moving boundaries from a predefined gym case.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt><em>prob_name</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>): Name of the predefined gym problem case from the TOPS database</dt><dd><p>(solar sail dynamics). Available problem names can be found in the keys of
+<code class="xref py py-data docutils literal notranslate"><span class="pre">tops_ss_json</span></code>. For example: <code class="docutils literal notranslate"><span class="pre">'P0'</span></code>, <code class="docutils literal notranslate"><span class="pre">'P1'</span></code>, <code class="docutils literal notranslate"><span class="pre">'P2'</span></code>, etc.</p>
+</dd>
+<dt><em>cut</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Cut parameter for the forward/backward split in the ZOH transcription.</dt><dd><p>Defaults to 0.5.</p>
+</dd>
+<dt><em>nseg</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of constant-control segments for the zero-order hold transcription.</dt><dd><p>Each segment contributes to the NLP dimensionality and complexity. Defaults to 10.</p>
+</dd>
+</dl>
+<p><em>time_encoding</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): Time-grid encoding scheme. Options are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>: equally spaced segment boundaries over the total time of flight.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'softmax'</span></code>: variable segment lengths controlled by softmax weights added to the decision vector.</p></li>
+</ul>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.</p>
+</div></blockquote>
+<dl class="simple">
+<dt><em>inequalities_for_tc</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): If True, boundary relative-velocity</dt><dd><p>direction constraints are formulated as inequalities, otherwise as equalities.
+Defaults to True.</p>
+</dd>
+<dt><em>ms</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Use multiple shooting with bounded interior</dt><dd><p>states. Defaults to False.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pykep.trajopt.gym.tops_cr3bp_mb">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pykep.trajopt.gym.</span></span><span class="sig-name descname"><span class="pre">tops_cr3bp_mb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prob_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cut</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inequalities_for_tc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pykep.trajopt.gym.tops_cr3bp_mb" title="Link to this definition">#</a></dt>
+<dd><p>CR3BP problems from TOPS.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These instances have moving boundaries, as they allow the starting
+epoch to move by 1/4 of the period of the departure planet.</p>
+</div>
+<p>The TOPS benchmark problems, from Trajectory Optimisation Problems in
+Space, are low-thrust trajectory optimization
+problems transcribed into nonlinear programs by a direct method. In this
+instance the spacecraft dynamics are modeled in the circular restricted
+three-body problem. The transcription uses a forward-backward shooting
+scheme, which introduces highly nonlinear mismatch constraints.
+By default the transcription uses forward-backward single shooting; <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>
+selects multiple shooting with bounded interior states.</p>
+<p>The control is represented with a zero-order hold over each segment, so the
+resulting NLP size and difficulty depend on the number of segments and on
+the selected time encoding. Different choices of <code class="docutils literal notranslate"><span class="pre">nseg</span></code> and
+<code class="docutils literal notranslate"><span class="pre">time_encoding</span></code> therefore provide a convenient way to regulate the
+dimensionality and complexity of the benchmark. In this CR3BP formulation
+throttle constraints are not exposed as separate inequalities. The
+formulation is built on <a class="reference internal" href="trajopt.html#pykep.trajopt.zoh_pl2pl" title="pykep.trajopt.zoh_pl2pl"><code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_pl2pl</span></code></a> by default, or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">zoh_ms_pl2pl</span></code> when <code class="docutils literal notranslate"><span class="pre">ms=True</span></code>, so the
+departure and arrival states are moving boundaries and moving-end effects are
+accounted for.</p>
+<p>Construct a CR3BP TOPS instance with moving boundaries from a predefined gym case.</p>
+<dl>
+<dt>Args:</dt><dd><dl class="simple">
+<dt><em>prob_name</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>): Name of the predefined gym problem case from the TOPS database</dt><dd><p>(circular restricted three-body problem dynamics). Available problem names can be found in the keys of
+<code class="xref py py-data docutils literal notranslate"><span class="pre">tops_cr3bp_json</span></code>. For example: <code class="docutils literal notranslate"><span class="pre">'P0'</span></code>, <code class="docutils literal notranslate"><span class="pre">'P1'</span></code>, <code class="docutils literal notranslate"><span class="pre">'P2'</span></code>, etc.</p>
+</dd>
+<dt><em>cut</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, optional): Cut parameter for the forward/backward split in the ZOH transcription.</dt><dd><p>Defaults to 0.5.</p>
+</dd>
+<dt><em>nseg</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, optional): Number of constant-control segments for the zero-order hold transcription.</dt><dd><p>Each segment contributes to the NLP dimensionality and complexity. CR3BP problems typically require
+more segments than two-body problems. Defaults to 10.</p>
+</dd>
+</dl>
+<p><em>time_encoding</em> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, optional): Time-grid encoding scheme. Options are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>: equally spaced segment boundaries over the total time of flight.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'softmax'</span></code>: variable segment lengths controlled by softmax weights added to the decision vector.</p></li>
+</ul>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">'uniform'</span></code>.</p>
+</div></blockquote>
+<dl class="simple">
+<dt><em>inequalities_for_tc</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): If True, throttle constraints and</dt><dd><p>boundary relative-velocity direction constraints are formulated as inequalities
+(<code class="docutils literal notranslate"><span class="pre">|i_u|**2</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code>), otherwise as equalities.
+Defaults to True.</p>
+</dd>
+<dt><em>ms</em> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, optional): Use multiple shooting with bounded interior</dt><dd><p>states. Defaults to False.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -1035,7 +1266,13 @@ two constraints are added to control the relative velocity at both endpoints.</p
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_cr3bp"><code class="docutils literal notranslate"><span class="pre">tops_cr3bp</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-boundaries">Moving Boundaries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-boundaries">Moving Boundaries</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_twobody_mb"><code class="docutils literal notranslate"><span class="pre">tops_twobody_mb</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_mee_mb"><code class="docutils literal notranslate"><span class="pre">tops_mee_mb</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_ss_mb"><code class="docutils literal notranslate"><span class="pre">tops_ss_mb</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pykep.trajopt.gym.tops_cr3bp_mb"><code class="docutils literal notranslate"><span class="pre">tops_cr3bp_mb</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
