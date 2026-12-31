@@ -107,6 +107,7 @@ jobs:
           set -e
           conda run -p "$HOME/local" lcov --capture --directory build --output-file build/coverage.info
       - name: Upload coverage
+        if: github.repository == 'esa/pykep'
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
