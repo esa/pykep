@@ -546,7 +546,7 @@ class pontryagin_cartesian_time:
         # Assembling the gradient
         # Fitness (sparsity takes care of the fitness since it does not depend on the dv)
         retval = []
-        dyn = self.dyn_func(self.ta_var.state[:14], pars=self.ta_var.pars[:2])
+        dyn = self.dyn_func(self.ta_var.state[:14], pars=self.ta_var.pars[:3])
         # If we normalize lambdas, we need to consider the derivatives w.r.t. lambda0
         if self.lambda0 == None:
             final_idx = 8
@@ -568,7 +568,7 @@ class pontryagin_cartesian_time:
         # Constraint lm
         sl = self.ta_var.get_vslice(order=1, component=13)
         retval.extend(list(self.ta_var.state[sl])[:final_idx])
-        retval.append(dyn[6])
+        retval.append(dyn[13])
         
         # Constraint norm on lambdas (only if present)
         if self.lambda0 == None:
