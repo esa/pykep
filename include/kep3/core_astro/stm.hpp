@@ -42,6 +42,13 @@ kep3_DLL_PUBLIC std::array<double, 36> stm_lagrangian(const std::array<std::arra
                                                       double a, double s0, double c0,      // NOLINT
                                                       double DX, double F, double G, double Ft, double Gt);
 
+// Same as above, for (nearly) parabolic orbits. The Lagrange coefficients are here written in terms of the universal
+// anomaly difference DS and of alpha = 1 / a, so that their derivatives are regular at alpha = 0.
+kep3_DLL_PUBLIC std::array<double, 36> stm_lagrangian_parabolic(const std::array<std::array<double, 3>, 2> &pos_vel0,
+                                                                double mu, double R0, double Rf, // NOLINT
+                                                                double sigma0, double alpha,     // NOLINT
+                                                                double DS, double F, double G, double Ft, double Gt);
+
 // For consistency we offer the same interface we have for propagate lagrangian to access Reynolds stm.
 kep3_DLL_PUBLIC std::pair<std::array<std::array<double, 3>, 2>, std::optional<std::array<double, 36>>>
 propagate_stm_reynolds(const std::array<std::array<double, 3>, 2> &pos_vel0, double tof, double mu = 1.,

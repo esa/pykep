@@ -8,8 +8,10 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+#include <algorithm>
 #include <array>
 #include <cmath>
+#include <limits>
 #include <optional>
 #include <stdexcept>
 #include <utility>
@@ -26,6 +28,21 @@
 
 namespace kep3
 {
+
+namespace
+{
+// The universal anomaly difference DS along a parabola. It is the real root (Barker) of Kepler's equation
+// sqrt(mu) tof = R0 DS + sigma0 DS^2 / 2 + DS^3 / 6
+double parabolic_DS(double tof, double mu, double R0, double sigma0)
+{
+    // With x = DS + sigma0 the cubic is x^3 + 3 p x = 2 W, p being the semilatus rectum.
+    double const p = std::max(2. * R0 - sigma0 * sigma0, 0.);
+    double const W = 3. * std::sqrt(mu) * tof + sigma0 * (3. * R0 - sigma0 * sigma0);
+    double const c = std::cbrt(std::abs(W) + std::sqrt(W * W + p * p * p));
+    // The root x = c - p / c is written as to avoid cancellations (c = 0 only for a rectilinear orbit and W = 0).
+    return (c == 0. ? 0. : 2. * W / (c * c + p + p * p / (c * c))) - sigma0;
+}
+} // namespace
 
 /// Lagrangian propagation
 /**
@@ -51,7 +68,40 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
     double s0 = 0., c0 = 0.;
     double sigma0 = (r0[0] * v0[0] + r0[1] * v0[1] + r0[2] * v0[2]) / std::sqrt(mu);
 
-    if (a > 0) { // Solve Kepler's equation in DE, elliptical case
+    // Near a parabola a diverges and the expressions used for ellipses and hyperbolae lose all their digits. On arcs
+    // that are short with respect to a we thus use universal variables, which are regular at alpha = 1 / a = 0.
+    double const alpha = -2. * energy / mu;
+    bool parabolic = std::abs(alpha * R0) < 0.1;
+    if (parabolic) {
+        DX = parabolic_DS(tof, mu, R0, sigma0);
+        parabolic = std::abs(alpha) * DX * DX < 1.;
+    }
+
+    if (parabolic) { // Solve Kepler's equation in DS (universal anomaly difference), (nearly) parabolic case
+        double const sqrtmu = std::sqrt(mu);
+        double U1 = 0., U2 = 0., delta_old = std::numeric_limits<double>::infinity();
+        // Newton iterations, starting from the parabolic solution, until the correction stops decreasing.
+        while (true) {
+            // The universal functions U_n = DS^n c_n(alpha DS^2)
+            double const z = alpha * DX * DX;
+            double const U3 = DX * DX * DX * stumpff_s(z);
+            U2 = DX * DX * stumpff_c(z);
+            U1 = DX - alpha * U3;
+            Rf = R0 * (1. - alpha * U2) + sigma0 * U1 + U2;
+            double const delta = (R0 * U1 + sigma0 * U2 + U3 - sqrtmu * tof) / Rf;
+            if (!(std::abs(delta) < delta_old)) {
+                break;
+            }
+            DX -= delta;
+            delta_old = std::abs(delta);
+        }
+
+        // Lagrange coefficients
+        F = 1. - U2 / R0;
+        G = (R0 * U1 + sigma0 * U2) / sqrtmu;
+        Ft = -sqrtmu * U1 / (Rf * R0);
+        Gt = 1. - U2 / Rf;
+    } else if (a > 0) { // Solve Kepler's equation in DE, elliptical case
         sqrta = std::sqrt(a);
         double DM = std::sqrt(mu / std::pow(a, 3)) * tof;
         double const sinDM = std::sin(DM);
@@ -149,7 +199,9 @@ propagate_lagrangian(const std::array<std::array<double, 3>, 2> &pos_vel0, const
         vf[i] = Ft * r0[i] + Gt * v0[i];
     }
     if (stm) {
-        auto retval_stm = kep3::stm_lagrangian(pos_vel0, tof, mu, R0, Rf, energy, sigma0, a, s0, c0, DX, F, G, Ft, Gt);
+        auto retval_stm
+            = parabolic ? kep3::stm_lagrangian_parabolic(pos_vel0, mu, R0, Rf, sigma0, alpha, DX, F, G, Ft, Gt)
+                        : kep3::stm_lagrangian(pos_vel0, tof, mu, R0, Rf, energy, sigma0, a, s0, c0, DX, F, G, Ft, Gt);
         return {pos_velf, retval_stm};
     } else {
         return {pos_velf, std::nullopt};

@@ -24,6 +24,7 @@
 #include <kep3/core_astro/constants.hpp>
 #include <kep3/core_astro/kepler_equations.hpp>
 #include <kep3/core_astro/propagate_lagrangian.hpp>
+#include <kep3/core_astro/special_functions.hpp>
 #include <kep3/core_astro/stm.hpp>
 #include <kep3/linalg.hpp>
 
@@ -43,6 +44,30 @@ using kep3::linalg::mat62;
 using kep3::linalg::mat63;
 using kep3::linalg::mat66;
 using xt::linalg::inv;
+
+namespace
+{
+// Assembles the state transition matrix differentiating rf = F r0 + G v0 and vf = Ft r0 + Gt v0, given the Lagrange
+// coefficients and their gradients.
+std::array<double, 36> assemble_stm(const std::array<std::array<double, 3>, 2> &pos_vel0, // NOLINT
+                                    double F, double G, double Ft, double Gt,             // NOLINT
+                                    const mat16 &dF, const mat16 &dG, const mat16 &dFt, const mat16 &dGt)
+{
+    const auto &[r0, v0] = pos_vel0;
+    std::array<double, 36> retval{};
+    for (auto i = 0u; i < 3u; ++i) {
+        for (auto j = 0u; j < 6u; ++j) {
+            retval[6u * i + j] = r0[i] * dF(0, j) + v0[i] * dG(0, j);
+            retval[6u * (i + 3u) + j] = r0[i] * dFt(0, j) + v0[i] * dGt(0, j);
+        }
+        retval[6u * i + i] += F;
+        retval[6u * i + i + 3u] += G;
+        retval[6u * (i + 3u) + i] += Ft;
+        retval[6u * (i + 3u) + i + 3u] += Gt;
+    }
+    return retval;
+}
+} // namespace
 
 // Here we take the lagrangian coefficient expressions for rf and vf as function of r0 and v0, and manually,
 // differentiate it to obtain the state transition matrix.
@@ -126,23 +151,61 @@ std::array<double, 36> stm_lagrangian(const std::array<std::array<double, 3>, 2>
         dGt = -(1 - coshDH) / Rf * da + a / Rf / Rf * (1 - coshDH) * dRf + a / Rf * sinhDH * dDH;
     }
     // 3 - And finally assemble the state transition matrix
-    mat31 r0T = xt::transpose(r0);
-    mat31 v0T = xt::transpose(v0);
-    mat36 Mr = F * dr0 + _dot(r0T, dF) + G * dv0 + _dot(v0T, dG);
-    mat36 Mv = Ft * dr0 + _dot(r0T, dFt) + Gt * dv0 + _dot(v0T, dGt);
-    mat66 M{};
+    return assemble_stm(pos_vel0, F, G, Ft, Gt, dF, dG, dFt, dGt);
+}
 
-    for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t j = 0; j < 6; ++j)
-            M(i, j) = Mr(i, j);
+// Here the Lagrange coefficients are written in terms of the universal functions U_n = DS^n c_n(alpha DS^2), whose
+// differentials are dU_n = U_{n-1} dDS + (n U_{n+2} - DS U_{n+1}) / 2 dalpha.
+std::array<double, 36> stm_lagrangian_parabolic(const std::array<std::array<double, 3>, 2> &pos_vel0, // NOLINT
+                                                double mu, double R0, double Rf,                      // NOLINT
+                                                double sigma0, double alpha,                          // NOLINT
+                                                double DS, double F, double G, double Ft, double Gt)
+{
+    const auto &[r0, v0] = pos_vel0;
+    double const sqrtmu = std::sqrt(mu);
 
-    for (std::size_t i = 0; i < 3; ++i)
-        for (std::size_t j = 0; j < 6; ++j)
-            M(i + 3, j) = Mv(i, j);
-    // ... and flatten it
-    std::array<double, 36> retval{};
-    std::copy(M.begin(), M.end(), retval.begin());
-    return retval;
+    // 1 - We start computing the differentials of basic quantities (gradients with respect to r0, v0).
+    mat16 dR0 = xt::zeros<double>({1, 6});
+    mat16 dsigma0 = xt::zeros<double>({1, 6});
+    mat16 dalpha = xt::zeros<double>({1, 6});
+    for (auto i = 0u; i < 3u; ++i) {
+        dR0(0, i) = r0[i] / R0;
+        dsigma0(0, i) = v0[i] / sqrtmu;
+        dsigma0(0, i + 3u) = r0[i] / sqrtmu;
+        dalpha(0, i) = -2. * r0[i] / (R0 * R0 * R0); // alpha = 2 / R0 - V0^2 / mu
+        dalpha(0, i + 3u) = -2. * v0[i] / mu;
+    }
+
+    // 2 - The universal functions (the recursion U_n = DS^n / n! - alpha U_{n+2} is stable for short arcs) and their
+    // partials with respect to alpha.
+    double const z = alpha * DS * DS;
+    double const U5 = std::pow(DS, 5) / 120. * stumpff_series(z, 5u);
+    double const U4 = std::pow(DS, 4) / 24. * stumpff_series(z, 4u);
+    double const U3 = DS * DS * DS / 6. - alpha * U5;
+    double const U2 = DS * DS / 2. - alpha * U4;
+    double const U1 = DS - alpha * U3;
+    double const U0 = 1. - alpha * U2;
+    double const U0a = -DS * U1 / 2.;
+    double const U1a = (U3 - DS * U2) / 2.;
+    double const U2a = (2. * U4 - DS * U3) / 2.;
+    double const U3a = (3. * U5 - DS * U4) / 2.;
+
+    // 3 - Kepler's equation sqrt(mu) tof = R0 U1 + sigma0 U2 + U3 gives the differential of DS
+    mat16 dDS = -(U1 * dR0 + U2 * dsigma0 + (R0 * U1a + sigma0 * U2a + U3a) * dalpha) / Rf;
+    mat16 dU1 = U0 * dDS + U1a * dalpha;
+    mat16 dU2 = U1 * dDS + U2a * dalpha;
+    mat16 dU3 = U2 * dDS + U3a * dalpha;
+    mat16 dRf = U0 * dR0 + U1 * dsigma0 + (sigma0 * U0 + (1. - alpha * R0) * U1) * dDS
+                + (R0 * U0a + sigma0 * U1a + U2a) * dalpha; // Rf = R0 U0 + sigma0 U1 + U2
+
+    // 4 - We may now compute the differentials of the Lagrange coefficients
+    mat16 dF = U2 / R0 / R0 * dR0 - dU2 / R0;                            // F = 1 - U2 / R0
+    mat16 dG = -dU3 / sqrtmu;                                            // G = tof - U3 / sqrtmu
+    mat16 dFt = -sqrtmu / Rf / R0 * dU1 - Ft / Rf * dRf - Ft / R0 * dR0; // Ft = -sqrtmu U1 / Rf / R0
+    mat16 dGt = U2 / Rf / Rf * dRf - dU2 / Rf;                           // Gt = 1 - U2 / Rf
+
+    // 5 - And finally assemble the state transition matrix
+    return assemble_stm(pos_vel0, F, G, Ft, Gt, dF, dG, dFt, dGt);
 }
 
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
