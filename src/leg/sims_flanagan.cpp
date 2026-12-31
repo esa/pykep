@@ -8,9 +8,12 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstddef>
 #include <iterator>
+#include <optional>
 #include <vector>
 
 #include <boost/range/algorithm.hpp>
@@ -36,10 +39,7 @@ namespace kep3::leg
 {
 
 using kep3::linalg::_dot;
-using kep3::linalg::mat13;
 using kep3::linalg::mat61;
-using kep3::linalg::mat63;
-using kep3::linalg::mat66;
 
 // Constructors
 sims_flanagan::sims_flanagan(const std::array<std::array<double, 3>, 2> &rvs, double ms,
@@ -299,42 +299,52 @@ std::pair<std::array<double, 49>, std::vector<double>> sims_flanagan::gradients_
         std::vector<double> grad(7, 0.); // The mismatch constraints gradient w.r.t. throttles (0 in this case) and tof
         return std::make_pair(grad_rvm, std::move(grad));
     }
-    // Allocate memory.
-    std::vector<mat13> u(nseg);
-    std::vector<xt::xarray<double>> du(nseg, xt::zeros<double>({3u, nseg * 3u + 2u}));
-    std::vector<double> m(nseg + 1, 0.);
-    std::vector<xt::xarray<double>> dm(nseg + 1u, xt::zeros<double>({1u, nseg * 3u + 2u}));
-    xt::xarray<double> dtof = xt::zeros<double>({1u, nseg * 3u + 2u});
-    std::vector<mat13> Dv(nseg);
-    std::vector<xt::xarray<double>> dDv(nseg, xt::zeros<double>({3u, nseg * 3u + 2u}));
-    std::vector<mat66> M(nseg + 1);  // The STMs
-    std::vector<mat66> Mc(nseg + 1); // Mc will contain [Mn@..@M0,Mn@..@M1, Mn]
-    std::vector<mat61> f(nseg + 1, xt::zeros<double>({6u, 1u}));
+    // NOTE: we work on flat, row-major buffers and plain loops, as this is much faster than xtensor for these sizes.
+    // The gradients are taken w.r.t. the variables [throttles (3 nseg), ms, tof], hence they have nvar columns.
+    const std::size_t nvar = static_cast<std::size_t>(nseg) * 3u + 2u;
+    const std::size_t ims = nvar - 2u;  // column of ms
+    const std::size_t itof = nvar - 1u; // column of tof
+    std::vector<double> m(nseg + 1u, 0.);
+    std::vector<double> dm((nseg + 1u) * nvar, 0.);                        // dm[i] is the row i (1 x nvar)
+    std::vector<double> Dv(static_cast<std::size_t>(nseg) * 3u, 0.);       // Dv[i] is (3)
+    std::vector<double> dDv(static_cast<std::size_t>(nseg) * 3u * nvar, 0.); // dDv[i] is (3 x nvar)
+    std::vector<std::array<double, 36>> M(nseg + 1u);                      // The STMs
+    std::vector<std::array<double, 36>> Mc(nseg + 1u);                     // Mc will contain [Mn@..@M0,Mn@..@M1, Mn]
+    std::vector<std::array<double, 6>> f(nseg + 1u);                       // The dynamics
     // Initialize values
     m[0] = ms;
-    unsigned i_tmp = 0u;
-    for (auto it = th1; it != th2; it += 3) {
-        u[i_tmp](0, 0) = *it;
-        u[i_tmp](0, 1) = *(it + 1);
-        u[i_tmp](0, 2) = *(it + 2);
-        du[i_tmp](0, 3 * i_tmp) = 1.;
-        du[i_tmp](1, 3 * i_tmp + 1) = 1.;
-        du[i_tmp](2, 3 * i_tmp + 2) = 1.;
-        i_tmp++;
-    }
-    dm[0](0, nseg * 3u) = 1.;
-    dtof(0, nseg * 3u + 1) = 1.;
+    dm[ims] = 1.;
     // 1 - We compute the mass schedule and related gradients
     for (decltype(nseg) i = 0; i < nseg; ++i) {
-        Dv[i] = c / m[i] * u[i];
-        double un = std::sqrt(u[i](0, 0) * u[i](0, 0) + u[i](0, 1) * u[i](0, 1) + u[i](0, 2) * u[i](0, 2));
-        double Dvn = c / m[i] * un;
-        dDv[i] = c / m[i] * du[i] - c / m[i] / m[i] * xt::linalg::dot(xt::transpose(u[i]), dm[i])
-                 + m_max_thrust / m[i] * xt::linalg::dot(xt::transpose(u[i]), dtof) / nseg;
-        auto dDvn = c / m[i] / un * xt::linalg::dot(u[i], du[i]) - c / m[i] / m[i] * un * dm[i]
-                    + m_max_thrust / m[i] * un * dtof / nseg;
-        m[i + 1] = m[i] * std::exp(-Dvn * a);
-        dm[i + 1] = -m[i + 1] * a * dDvn + std::exp(-Dvn * a) * dm[i];
+        const auto u = th1 + static_cast<std::ptrdiff_t>(3u * i);
+        const double un = std::sqrt(u[0] * u[0] + u[1] * u[1] + u[2] * u[2]);
+        const double c_m = c / m[i];
+        const double Dvn = c_m * un;
+        const double exp_Dvn = std::exp(-Dvn * a);
+        const double *dm_i = dm.data() + i * nvar;
+        double *dm_next = dm.data() + (i + 1u) * nvar;
+        m[i + 1] = m[i] * exp_Dvn;
+        // dDv[i] = c / m du - c / m^2 u^T dm + max_thrust / m u^T dtof / nseg
+        for (auto k = 0u; k < 3u; ++k) {
+            Dv[3u * i + k] = c_m * u[k];
+            double *row = dDv.data() + (3u * i + k) * nvar;
+            const double coeff = -c_m / m[i] * u[k];
+            for (std::size_t j = 0u; j < nvar; ++j) {
+                row[j] = coeff * dm_i[j];
+            }
+            row[3u * i + k] += c_m;
+            row[itof] += m_max_thrust / m[i] * u[k] / nseg;
+        }
+        // dDvn = c / m / un u du - c / m^2 un dm + max_thrust / m un dtof / nseg
+        // dm[i+1] = -m[i+1] a dDvn + exp(-Dvn a) dm[i]
+        const double coeff = m[i + 1] * a * c_m / m[i] * un + exp_Dvn;
+        for (std::size_t j = 0u; j < nvar; ++j) {
+            dm_next[j] = coeff * dm_i[j];
+        }
+        for (auto k = 0u; k < 3u; ++k) {
+            dm_next[3u * i + k] -= m[i + 1] * a * c_m / un * u[k];
+        }
+        dm_next[itof] -= m[i + 1] * a * m_max_thrust / m[i] * un / nseg;
     }
     // 2 - We compute the various STMs
     std::array<std::array<double, 3>, 2> rv_it(rvs);
@@ -346,74 +356,71 @@ std::pair<std::array<double, 49>, std::vector<double>> sims_flanagan::gradients_
         }
 
         std::tie(rv_it, M_it) = kep3::propagate_lagrangian(rv_it, dur, m_mu, true);
-        // Now we have the STM in M_it, but its a vector, we must operate on an xtensor object instead.
         assert(M_it);
         // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
-        M[i] = xt::adapt(*M_it, {6, 6});
-        f[i] = _dyn(rv_it, m_mu);
+        M[i] = *M_it;
+        const auto dyn = _dyn(rv_it, m_mu);
+        std::copy(dyn.begin(), dyn.end(), f[i].begin());
         // And add the impulse if needed
         if (i < nseg) {
-            rv_it[1][0] += Dv[i](0, 0);
-            rv_it[1][1] += Dv[i](0, 1);
-            rv_it[1][2] += Dv[i](0, 2);
+            rv_it[1][0] += Dv[3u * i];
+            rv_it[1][1] += Dv[3u * i + 1u];
+            rv_it[1][2] += Dv[3u * i + 2u];
         }
     }
 
     // 3 - We now need to apply the chain rule to assemble the gradients we want (i.e. not w.r.t DV but w.r.t. u etc...)
-    mat63 Iv = xt::zeros<double>({6u, 3u}); // This is the gradient of x (rv) w.r.t. v
-    Iv(3, 0) = 1.;
-    Iv(4, 1) = 1.;
-    Iv(5, 2) = 1.;
     Mc[nseg] = M[nseg]; // Mc will contain [Mn@..@M0,Mn@..@M1, Mn]
     for (decltype(nseg) i = 1; i < nseg + 1; ++i) {
         Mc[nseg - i] = _dot(Mc[nseg - i + 1], M[nseg - i]);
     }
-    // grad_tof./
-    // First the d/dtof term - example: (0.5 * f3 + M3 @ f2 + M3 @ M2 @ f1 + 0.5 * M3 @ M2 @ M1 @ f0) / N
-
-    mat61 grad_tof = 0.5 * f[nseg];
-    for (decltype(nseg) i = 0; i + 1 < nseg; ++i) { // i+1 < nseg avoids overflow
-        grad_tof += _dot(Mc[i + 2], f[i + 1]);
-    }
-
-    grad_tof += 0.5 * _dot(Mc[1], f[0]);
-    grad_tof /= nseg;
-    // Then we add the d/Dvi * dDvi/dtof - example: M3 @ Iv @ dDv2 + M3 @ M2 @ Iv @ dDv1 + M3 @ M2 @ M1 @ Iv @ dDv0
+    // The d/dDvi * dDvi/d[u, ms, tof] terms, all at once. - example: M3 @ Iv @ dDv2 + M3 @ M2 @ Iv @ dDv1 + M3 @ M2 @ M1
+    // @ Iv @ dDv0, where Iv (the gradient of x w.r.t. v) selects the last three columns of the STMs.
+    std::vector<double> grad_x(6u * nvar, 0.);
     for (decltype(nseg) i = 0; i < nseg; ++i) {
-        grad_tof += xt::linalg::dot(_dot(Mc[i + 1], Iv),
-                                    xt::eval(xt::view(dDv[i], xt::all(), xt::range(nseg * 3 + 1, nseg * 3 + 2))));
+        for (auto r = 0u; r < 6u; ++r) {
+            double *g = grad_x.data() + r * nvar;
+            for (auto k = 0u; k < 3u; ++k) {
+                const double w = Mc[i + 1][6u * r + 3u + k];
+                const double *row = dDv.data() + (3u * i + k) * nvar;
+                for (std::size_t j = 0u; j < nvar; ++j) {
+                    g[j] += w * row[j];
+                }
+            }
+        }
     }
-    // grad_u
-    xt::xarray<double> grad_u = xt::zeros<double>({6u, nseg * 3u});
-    for (decltype(nseg) i = 0u; i < nseg; ++i) {
-        grad_u += xt::linalg::dot(_dot(Mc[i + 1], Iv), xt::eval(xt::view(dDv[i], xt::all(), xt::range(0, nseg * 3))));
+    // The explicit d/dtof term - example: (0.5 * f3 + M3 @ f2 + M3 @ M2 @ f1 + 0.5 * M3 @ M2 @ M1 @ f0) / N
+    std::array<double, 6> grad_tof = f[nseg];
+    for (auto r = 0u; r < 6u; ++r) {
+        grad_tof[r] *= 0.5;
     }
-    // grad_ms
-    xt::xarray<double> grad_ms = xt::zeros<double>({6u, 1u});
-    for (decltype(nseg) i = 0u; i < nseg; ++i) {
-        grad_ms += xt::linalg::dot(_dot(Mc[i + 1], Iv),
-                                   xt::eval(xt::view(dDv[i], xt::all(), xt::range(nseg * 3, nseg * 3 + 1))));
+    for (decltype(nseg) i = 0; i + 1 < nseg; ++i) { // i+1 < nseg avoids overflow
+        const auto Mf = _dot(Mc[i + 2], f[i + 1]);
+        for (auto r = 0u; r < 6u; ++r) {
+            grad_tof[r] += Mf[r];
+        }
     }
-    // grad_xs
-    mat66 grad_xs = Mc[0];
+    const auto Mf0 = _dot(Mc[1], f[0]);
+    for (auto r = 0u; r < 6u; ++r) {
+        grad_tof[r] += 0.5 * Mf0[r];
+    }
 
     // Allocate the return values
     std::array<double, 49> grad_rvm{}; // The mismatch constraints gradient w.r.t. extended state r,v,m
-    std::vector<double> grad((nseg * 3lu + 1) * 7,
-                             0.); // The mismatch constraints gradient w.r.t. throttles and tof
-    // Copying in the computed derivatives
-    // a) xgrad (the xtensor gradient w.r.t. throttles and tof)
-    auto xgrad_rvm = xt::adapt(grad_rvm, {7u, 7u});
-    auto xgrad = xt::adapt(grad, {7u, nseg * 3 + 1u});
-    xt::view(xgrad, xt::range(0u, 6u), xt::range(0u, nseg * 3u)) = grad_u;
-    xt::view(xgrad, xt::range(0u, 6u), xt::range(nseg * 3, nseg * 3 + 1)) = grad_tof;
-    xt::view(xgrad, xt::range(6u, 7u), xt::all()) = xt::view(dm[nseg], xt::all(), xt::range(0u, nseg * 3 + 1));
-    // At this point since the variable order is u,m,tof we have put dmf/dms in rather than dms/dtof. So we fix this.
-    xgrad(6u, nseg * 3) = dm[nseg](0, nseg * 3 + 1);
-    // b) xgrad_rvm (the xtensor gradient w.r.t. the initial conditions)
-    xt::view(xgrad_rvm, xt::range(0, 6), xt::range(0, 6)) = grad_xs;
-    xt::view(xgrad_rvm, xt::range(0, 6), xt::range(6, 7)) = grad_ms;
-    xgrad_rvm(6, 6) = dm[nseg](0, nseg * 3);
+    const std::size_t ncols = static_cast<std::size_t>(nseg) * 3u + 1u;
+    std::vector<double> grad(ncols * 7u, 0.); // The mismatch constraints gradient w.r.t. throttles and tof
+    // Copying in the computed derivatives (the variable order in the output is u, tof)
+    const double *dm_f = dm.data() + nseg * nvar;
+    for (auto r = 0u; r < 6u; ++r) {
+        const double *g = grad_x.data() + r * nvar;
+        std::copy(g, g + ims, grad.begin() + static_cast<std::ptrdiff_t>(r * ncols));
+        grad[r * ncols + ims] = grad_tof[r] / nseg + g[itof];
+        std::copy(Mc[0].begin() + 6 * r, Mc[0].begin() + 6 * r + 6, grad_rvm.begin() + 7 * r);
+        grad_rvm[7u * r + 6u] = g[ims];
+    }
+    std::copy(dm_f, dm_f + ims, grad.begin() + static_cast<std::ptrdiff_t>(6u * ncols));
+    grad[6u * ncols + ims] = dm_f[itof];
+    grad_rvm[48] = dm_f[ims];
     return std::make_pair(grad_rvm, std::move(grad));
 }
 
