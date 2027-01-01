@@ -9,9 +9,10 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 #include <heyoka/kw.hpp>
-#include <map>
 #include <mutex>
+#include <string>
 #include <tuple>
+#include <unordered_map>
 #include <vector>
 
 #include <heyoka/config.hpp>
@@ -118,7 +119,9 @@ peq_expression_factory(kep3::optimality_type optimality)
 
     expression rho{};
     expression H_full{};
-    std::map<expression, expression> argmin_H_full{};
+    // NOTE: keyed on the variable names as std::map<expression, expression> does not compile with libc++ 22 (it
+    // replaces std::less<expression>, specialized by heyoka, with the transparent std::less<void>).
+    std::unordered_map<std::string, expression> argmin_H_full{};
 
     if (optimality == kep3::optimality_type::MASS) {
         // Hamiltonian (mass optimal with log barrier)
@@ -130,10 +133,10 @@ peq_expression_factory(kep3::optimality_type optimality)
         // We apply Pontryagin minimum principle (primer vector and u ^ * = 2eps / (rho + 2eps + sqrt(rho ^ 2 + 4 * eps
         // ^ 2)))
         argmin_H_full = {
-            {i_r, -BTlam[0] / BTlam_norm},
-            {i_t, -BTlam[1] / BTlam_norm},
-            {i_n, -BTlam[2] / BTlam_norm},
-            {u, 2. * par[3] / (rho + 2. * par[3] + sqrt(rho * rho + 4. * par[3] * par[3]))},
+            {"ir", -BTlam[0] / BTlam_norm},
+            {"it", -BTlam[1] / BTlam_norm},
+            {"in", -BTlam[2] / BTlam_norm},
+            {"u", 2. * par[3] / (rho + 2. * par[3] + sqrt(rho * rho + 4. * par[3] * par[3]))},
         };
 
     } else if (optimality == kep3::optimality_type::TIME) {
@@ -147,10 +150,10 @@ peq_expression_factory(kep3::optimality_type optimality)
         // We apply Pontryagin minimum principle (primer vector and u ^ * = 2eps / (rho + 2eps + sqrt(rho ^ 2 + 4 * eps
         // ^ 2)))
         argmin_H_full = {
-            {i_r, -BTlam[0] / BTlam_norm},
-            {i_t, -BTlam[1] / BTlam_norm},
-            {i_n, -BTlam[2] / BTlam_norm},
-            {u, expression(1.)},
+            {"ir", -BTlam[0] / BTlam_norm},
+            {"it", -BTlam[1] / BTlam_norm},
+            {"in", -BTlam[2] / BTlam_norm},
+            {"u", expression(1.)},
         };
     }
 
@@ -178,7 +181,7 @@ peq_expression_factory(kep3::optimality_type optimality)
     for (auto i = 0u; i < 14; ++i) {
         sys.emplace_back(vars[i], rhs[i]);
     }
-    return {sys, H, rho, argmin_H_full[u], {argmin_H_full[i_r], argmin_H_full[i_t], argmin_H_full[i_n]}, rhs};
+    return {sys, H, rho, argmin_H_full.at("u"), {argmin_H_full.at("ir"), argmin_H_full.at("it"), argmin_H_full.at("in")}, rhs};
 }
 
 std::vector<std::pair<expression, expression>> peq_dyn(kep3::optimality_type optimality)
