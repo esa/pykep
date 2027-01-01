@@ -8,8 +8,8 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-#include <map>
 #include <mutex>
+#include <string>
 #include <tuple>
 #include <unordered_map>
 #include <vector>
@@ -68,7 +68,9 @@ pc_expression_factory(kep3::optimality_type optimality)
     auto lv_norm = sqrt(lvx * lvx + lvy * lvy + lvz * lvz);
     heyoka::expression rho{};
     heyoka::expression H_full{};
-    std::map<expression, expression> argmin_H_full{};
+    // NOTE: keyed on the variable names as std::map<expression, expression> does not compile with libc++ 22 (it
+    // replaces std::less<expression>, specialized by heyoka, with the transparent std::less<void>).
+    std::unordered_map<std::string, expression> argmin_H_full{};
 
     if (optimality == kep3::optimality_type::MASS) {
         // Hamiltonian (mass optimal with log barrier)
@@ -81,10 +83,10 @@ pc_expression_factory(kep3::optimality_type optimality)
         // We apply Pontryagin minimum principle (primer vector and u ^ * = 2eps / (rho + 2eps + sqrt(rho ^ 2 + 4 * eps
         // ^ 2)))
         argmin_H_full = {
-            {ix, -lvx / lv_norm},
-            {iy, -lvy / lv_norm},
-            {iz, -lvz / lv_norm},
-            {u, 2. * par[3] / (rho + 2. * par[3] + sqrt(rho * rho + 4. * par[3] * par[3]))},
+            {"ix", -lvx / lv_norm},
+            {"iy", -lvy / lv_norm},
+            {"iz", -lvz / lv_norm},
+            {"u", 2. * par[3] / (rho + 2. * par[3] + sqrt(rho * rho + 4. * par[3] * par[3]))},
         };
 
     } else if (optimality == kep3::optimality_type::TIME) {
@@ -97,10 +99,10 @@ pc_expression_factory(kep3::optimality_type optimality)
 
         // We apply Pontryagin minimum principle (primer vector and u ^ * = 1)
         argmin_H_full = {
-            {ix, -lvx / lv_norm},
-            {iy, -lvy / lv_norm},
-            {iz, -lvz / lv_norm},
-            {u, heyoka::expression(1.)},
+            {"ix", -lvx / lv_norm},
+            {"iy", -lvy / lv_norm},
+            {"iz", -lvz / lv_norm},
+            {"u", heyoka::expression(1.)},
         };
     }
 
@@ -128,7 +130,7 @@ pc_expression_factory(kep3::optimality_type optimality)
     for (auto i = 0u; i < 14; ++i) {
         sys.emplace_back(vars[i], rhs[i]);
     }
-    return {sys, H, rho, argmin_H_full[u], {argmin_H_full[ix], argmin_H_full[iy], argmin_H_full[iz]}, rhs};
+    return {sys, H, rho, argmin_H_full.at("u"), {argmin_H_full.at("ix"), argmin_H_full.at("iy"), argmin_H_full.at("iz")}, rhs};
 }
 
 std::vector<std::pair<expression, expression>> pc_dyn(kep3::optimality_type optimality)
